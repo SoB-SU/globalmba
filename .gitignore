@@ -1,0 +1,8 @@
+# Design handoff materials: not part of the website
+handoff/
+globalmba-site-handoff.zip
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
