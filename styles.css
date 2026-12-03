@@ -4,7 +4,8 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0}
 .pg{
-  --f:'Nunito Sans','Noto Sans TC',system-ui,sans-serif;
+  --f:'Inter','Noto Sans TC',system-ui,sans-serif;
+  --fh:'Poppins','Noto Sans TC',system-ui,sans-serif;
   --ink:#000;--bg:#f2f0eb;--topbg:rgba(255,255,255,.72);--line:#e2ddd2;--line2:#000;--hover:#f9f9f9;
   --muted:#3f4756;--card:#fff;--cta:#0055A0;--on-cta:#fff;--acc:#0055A0;--on-acc:#fff;--track:#d6e4f2;
   --circ:#9fb3c8;--donebg:#eef4fa;--pctc:#1b3a5b;--focus:#0055A0;--hw:700;
@@ -14,6 +15,8 @@ body{margin:0}
 }
 html{background:#f2f0eb}
 .pg main{flex:1 0 auto}
+/* Headings: Poppins (Chinese falls back to Noto Sans TC) */
+.pg h1,.pg h2,.pg h3,.pg .qt{font-family:var(--fh)}
 .in{max-width:1240px;margin:0 auto;padding:0 32px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 
