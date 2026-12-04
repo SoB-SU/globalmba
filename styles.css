@@ -189,6 +189,7 @@ html:not([lang="en"]) .en-only{display:none !important}
 .ah-txt{flex:1 1 auto;min-width:0}
 .ah-img{flex:0 0 50%;max-width:620px;margin:-24px -16px 0 0}
 .ah-img img{display:block;width:100%;height:auto;clip-path:url(#ah-clip)}
+.ah-img.clip-b img{clip-path:url(#bh-clip)}
 .arr-head .dest-pill{border-radius:24px;font-weight:500;padding:14px 24px 14px 18px}
 .arr-head .dest-pill b{font-weight:700}
 .way-h2{margin:56px 0 0;font-size:30px;color:#1b3a5b}
