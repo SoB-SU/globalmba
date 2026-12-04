@@ -173,11 +173,21 @@ html:not([lang="en"]) .en-only{display:none !important}
 .way-ic{position:absolute;right:18px;top:18px;width:60px;height:60px;color:#0055A0}
 .way-body{margin-top:14px}
 .pill-o{display:inline-block;margin-top:10px;background:#F5A623;color:#0f2744;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px}
-.ic-pass{background:#a0bbd3;color:#0f2744}
-.ic-sun{background:#ffcc4f;color:#3d2a00}
-.ic-plug{background:#004a6d;color:#fff}
-.ic-phone{background:#0055a0;color:#fff}
-.ic-money{background:#ddf2fe;color:#004a6d}
+.ic-pass{background:#004a6d;color:#fff}
+.ic-sun{background:#fff3cf;color:#8a5a00}
+.ic-plug{background:#ece9f6;color:#4a3d8f}
+.ic-phone{background:#e1edfa;color:#0055a0}
+.ic-money{background:#e4f5e8;color:#2f7a3f}
+.jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.jp{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.jp:hover,.jp:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.jp svg{flex:0 0 22px}
+.j-pass{background:#004a6d;color:#fff}
+.j-sun{background:#fff3cf;color:#8a5a00}
+.j-plug{background:#ece9f6;color:#4a3d8f}
+.j-phone{background:#e1edfa;color:#0055a0}
+.j-money{background:#e4f5e8;color:#2f7a3f}
+.bcard{scroll-margin-top:100px}
 
 /* ---------- Arrival page ---------- */
 .dest-wrap{margin-top:26px}
@@ -312,6 +322,8 @@ html:not([lang="en"]) .en-only{display:none !important}
   .driver-zh{font-size:24px}
   .dest-pill{font-size:15px;border-radius:22px}
   .arr-head{flex-direction:column;align-items:stretch;gap:20px}
+  .jump{gap:10px;margin-top:22px}
+  .jp{padding:10px 16px;font-size:15px}
   .ah-img{flex:0 0 auto;max-width:none;margin:0 -8px}
   .page-head h1{font-size:32px}
 }
