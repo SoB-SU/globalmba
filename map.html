@@ -25,9 +25,76 @@
 </div></header>
 
 <main>
-<section class="page-head"><div class="in">
+<section class="step-head mp-head"><div class="in arr-head"><div class="ah-txt">
   <h1 data-i18n="pageH1">Map</h1>
-  <div class="placeholder" data-i18n="comingSoon">Content coming soon.</div>
+  <p class="step-sub" data-i18n-html="pageSub">Find the School of Business<br>and explore the area around campus.</p>
+  </div>
+  <img class="mp-hero" src="assets/map-hero.webp" alt="" aria-hidden="true" width="1100" height="659" fetchpriority="high">
+</div></section>
+
+<section><div class="in mp">
+  <div class="addr">
+    <span class="addr-ic"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg></span>
+    <div><h2 data-i18n="school">School of Business, Soochow University</h2><p class="room" data-i18n="room">Room 2126, 1F, Twanmoh Memorial Building (Building 2), Downtown Campus</p></div>
+  </div>
+
+  <h2 class="sec-t" data-i18n="imT">Interactive map</h2>
+  <p class="sec-s" data-i18n="imS">Switch between our two campuses, or tap a nearby place to see where it is.</p>
+  <div class="tabs" role="tablist" aria-label="Campus" data-i18n-aria="campusTabs">
+    <button type="button" role="tab" id="tab-dt" class="on" aria-selected="true" aria-controls="mp-wrap" data-campus="dt" data-i18n="dt">Downtown Campus</button>
+    <button type="button" role="tab" id="tab-ws" aria-selected="false" aria-controls="mp-wrap" data-campus="ws" data-i18n="ws">Waishuanghsi Campus</button>
+  </div>
+  <div class="mapwrap" id="mp-wrap" role="tabpanel">
+    <div class="mapbox">
+      <div class="mapfb"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><b data-i18n="fbT">The map could not be loaded.</b><a class="gm" id="mp-link" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-i18n="openGm">Open in Google Maps</span></a></div>
+      <iframe id="mp-frame" title="Google Map" data-i18n-aria="mapTitle" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="mz" role="group" aria-label="Zoom" data-i18n-aria="zoomLbl"><button type="button" id="mz-in" aria-label="Zoom in" data-i18n-aria="zoomIn">+</button><button type="button" id="mz-out" aria-label="Zoom out" data-i18n-aria="zoomOut">−</button></div>
+      <button type="button" class="back" id="mp-back" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-i18n="back">Back to campus</span></button>
+    </div>
+    <aside class="panel">
+      <span class="pk" data-i18n="campusK">Campus address</span>
+      <h3 id="mp-name">Downtown Campus</h3>
+      <p class="pa"><span id="mp-addr"></span><button type="button" class="cp" id="mp-copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span id="mp-copy-t" aria-live="polite">Copy address</span></button></p>
+      <p class="pz en-only" lang="zh-Hant" id="mp-addr-zh"></p>
+      <p class="near-t" data-i18n="nearT">Nearby places</p>
+      <p class="near-s" data-i18n="nearS">Tap a place to show it on the map.</p>
+      <ul class="near" data-campus="dt">
+        <li><button type="button" data-place="ximen" aria-pressed="false"><span class="lt"><i class="bl">BL</i><i class="g">G</i></span><span class="nm"><span data-i18n="p_ximen">Ximen Station</span><small data-i18n="p_ximen_s">Bannan Line · Songshan–Xindian Line</small></span></button></li>
+        <li><button type="button" data-place="xnm" aria-pressed="false"><span class="lt"><i class="g">G</i></span><span class="nm"><span data-i18n="p_xnm">Xiaonanmen Station</span><small data-i18n="p_xnm_s">Songshan–Xindian Line</small></span></button></li>
+        <li><button type="button" data-place="ntuh" aria-pressed="false"><span class="lt"><i class="r">R</i></span><span class="nm"><span data-i18n="p_ntuh">NTU Hospital Station</span><small data-i18n="p_ntuh_s">Tamsui–Xinyi Line</small></span></button></li>
+        <li><button type="button" data-place="cksst" aria-pressed="false"><span class="lt"><i class="r">R</i><i class="g">G</i></span><span class="nm"><span data-i18n="p_cksst">Chiang Kai-shek Memorial Hall Station</span><small data-i18n="p_cksst_s">Tamsui–Xinyi Line · Songshan–Xindian Line</small></span></button></li>
+        <li><button type="button" data-place="tms" aria-pressed="false"><span class="lt"><i class="r">R</i><i class="bl">BL</i></span><span class="nm"><span data-i18n="p_tms">Taipei Main Station</span><small data-i18n="p_tms_s">MRT, Taiwan Railway, HSR, Airport MRT</small></span></button></li>
+        <li><button type="button" data-place="cks" aria-pressed="false"><span class="lt"><i class="lm"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2 2 8h20L12 2zM4 10v8h3v-8H4zm6 0v8h4v-8h-4zm7 0v8h3v-8h-3zM2 20h20v2H2z"/></svg></i></span><span class="nm"><span data-i18n="p_cks">Chiang Kai-shek Memorial Hall</span><small data-i18n="p_cks_s">Landmark</small></span></button></li>
+      </ul>
+      <ul class="near" data-campus="ws" hidden>
+        <li><button type="button" data-place="shilin" aria-pressed="false"><span class="lt"><i class="r">R</i></span><span class="nm"><span data-i18n="p_shilin">Shilin Station</span><small data-i18n="p_shilin_s">Tamsui–Xinyi Line</small></span></button></li>
+        <li><button type="button" data-place="npm" aria-pressed="false"><span class="lt"><i class="lm"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2 2 8h20L12 2zM4 10v8h3v-8H4zm6 0v8h4v-8h-4zm7 0v8h3v-8h-3zM2 20h20v2H2z"/></svg></i></span><span class="nm"><span data-i18n="p_npm">National Palace Museum</span><small data-i18n="p_npm_s">Landmark</small></span></button></li>
+        <li><button type="button" data-place="shr" aria-pressed="false"><span class="lt"><i class="lm"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2 2 8h20L12 2zM4 10v8h3v-8H4zm6 0v8h4v-8h-4zm7 0v8h3v-8h-3zM2 20h20v2H2z"/></svg></i></span><span class="nm"><span data-i18n="p_shr">Chiang Kai-shek Shilin Residence</span><small data-i18n="p_shr_s">Landmark · Gardens</small></span></button></li>
+        <li><button type="button" data-place="snm" aria-pressed="false"><span class="lt"><i class="lm"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2 2 8h20L12 2zM4 10v8h3v-8H4zm6 0v8h4v-8h-4zm7 0v8h3v-8h-3zM2 20h20v2H2z"/></svg></i></span><span class="nm"><span data-i18n="p_snm">Shilin Night Market</span><small data-i18n="p_snm_s">Night market</small></span></button></li>
+      </ul>
+    </aside>
+  </div>
+
+  <h2 class="sec-t" data-i18n="bmT">Campus building maps</h2>
+  <p class="sec-s" data-i18n="bmS">Tap a map to enlarge it.</p>
+  <div class="bmaps">
+    <button type="button" class="bm" data-zoom="dt"><div class="ph"><img src="assets/campus-map-downtown.webp" alt="Soochow University Downtown Campus map" data-i18n-alt="altDt" width="1284" height="902" loading="lazy"></div><div class="cap"><b data-i18n="dt">Downtown Campus</b><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="enlarge">Enlarge</span></span></div></button>
+    <button type="button" class="bm" data-zoom="ws"><div class="ph"><img src="assets/campus-map-waishuanghsi.webp" alt="Soochow University Waishuanghsi Campus map" data-i18n-alt="altWs" width="1284" height="902" loading="lazy"></div><div class="cap"><b data-i18n="ws">Waishuanghsi Campus</b><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="enlarge">Enlarge</span></span></div></button>
+  </div>
+
+  <div class="endrow">
+    <a class="ol" id="mp-official" href="https://www-en.scu.edu.tw/location_transportation" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-i18n="official">Official location &amp; transportation info</span></a>
+    <p class="dis"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-i18n="mapDisc">This map is for reference only. For the latest information, please check online maps or official websites.</span></p>
+  </div>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lb-in">
+      <div class="lb-h"><b id="lb-title">Downtown Campus</b><div class="lb-tools"><div class="zc" role="group" aria-label="Zoom" data-i18n-aria="zoomLbl"><button type="button" id="lb-out" aria-label="Zoom out" data-i18n-aria="zoomOut">−</button><span id="lb-pct" aria-live="polite">100%</span><button type="button" id="lb-in" aria-label="Zoom in" data-i18n-aria="zoomIn">+</button></div><button type="button" class="lb-x" id="lb-x" aria-label="Close" data-i18n-aria="close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+      <div class="lb-img" id="lb-img"><img id="lb-pic" class="z1" src="" alt=""></div>
+      <p class="lb-hint" data-i18n="zoomHint">Tap the map or use + / − to zoom in up to 2 times. Drag or scroll to move around.</p>
+      <p class="lb-src" data-i18n="mapSrc">Source: Soochow University official website</p>
+    </div>
+  </div>
 </div></section>
 </main>
 
@@ -40,10 +107,202 @@
 
 <script>
 window.PAGE_I18N = {
-  en: { pageTitle: 'Map — GlobalMBA Program', pageH1: 'Map' },
-  zh: { pageTitle: '地圖 — GlobalMBA 學生手冊', pageH1: '地圖' }
+  en: { pageTitle: 'Map — GlobalMBA Program', pageH1: 'Map', pageSub: 'Find the School of Business<br>and explore the area around campus.',
+    school: 'School of Business, Soochow University', room: 'Room 2126, 1F, Twanmoh Memorial Building (Building 2), Downtown Campus',
+    imT: 'Interactive map', imS: 'Switch between our two campuses, or tap a nearby place to see where it is.', campusTabs: 'Campus',
+    dt: 'Downtown Campus', ws: 'Waishuanghsi Campus', mapTitle: 'Google Map', campusK: 'Campus address', back: 'Back to campus',
+    fbT: 'The map could not be loaded.', openGm: 'Open in Google Maps', nearT: 'Nearby places', nearS: 'Tap a place to show it on the map.',
+    p_ximen: 'Ximen Station', p_ximen_s: 'Bannan Line · Songshan–Xindian Line', p_xnm: 'Xiaonanmen Station', p_xnm_s: 'Songshan–Xindian Line',
+    p_ntuh: 'NTU Hospital Station', p_ntuh_s: 'Tamsui–Xinyi Line', p_cksst: 'Chiang Kai-shek Memorial Hall Station', p_cksst_s: 'Tamsui–Xinyi Line · Songshan–Xindian Line',
+    p_tms: 'Taipei Main Station', p_tms_s: 'MRT, Taiwan Railway, HSR, Airport MRT', p_cks: 'Chiang Kai-shek Memorial Hall', p_cks_s: 'Landmark',
+    p_shilin: 'Shilin Station', p_shilin_s: 'Tamsui–Xinyi Line', p_npm: 'National Palace Museum', p_npm_s: 'Landmark',
+    p_shr: 'Chiang Kai-shek Shilin Residence', p_shr_s: 'Landmark · Gardens', p_snm: 'Shilin Night Market', p_snm_s: 'Night market',
+    bmT: 'Campus building maps', bmS: 'Tap a map to enlarge it.', enlarge: 'Enlarge', close: 'Close', zoomLbl: 'Zoom', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+    zoomHint: 'Tap the map or use + / − to zoom in up to 2 times. Drag or scroll to move around.',
+    altDt: 'Soochow University Downtown Campus map', altWs: 'Soochow University Waishuanghsi Campus map', mapSrc: 'Source: Soochow University official website',
+    official: 'Official location & transportation info', mapDisc: 'This map is for reference only. For the latest information, please check online maps or official websites.',
+    cp: 'Copy address', copied: 'Copied!' },
+  zh: { pageTitle: '地圖 — GlobalMBA 學生手冊', pageH1: '地圖', pageSub: '找到商學院的位置，<br>也認識校園周邊環境。',
+    school: '東吳大學商學院', room: '城中校區 鑄秋大樓(第二大樓)1 樓 2126 室',
+    imT: '互動地圖', imS: '切換兩個校區，或點選周邊地點，看看它在哪裡。', campusTabs: '校區',
+    dt: '城中校區', ws: '外雙溪校區', mapTitle: 'Google 地圖', campusK: '校區地址', back: '回到學校',
+    fbT: '地圖無法載入。', openGm: '在 Google 地圖中開啟', nearT: '周邊地點', nearS: '點選地點，就會顯示在地圖上。',
+    p_ximen: '西門站', p_ximen_s: '板南線・松山新店線', p_xnm: '小南門站', p_xnm_s: '松山新店線',
+    p_ntuh: '台大醫院站', p_ntuh_s: '淡水信義線', p_cksst: '中正紀念堂站', p_cksst_s: '淡水信義線・松山新店線',
+    p_tms: '台北車站', p_tms_s: '捷運、台鐵、高鐵、機場捷運', p_cks: '中正紀念堂', p_cks_s: '地標',
+    p_shilin: '士林站', p_shilin_s: '淡水信義線', p_npm: '國立故宮博物院', p_npm_s: '地標',
+    p_shr: '士林官邸', p_shr_s: '地標・花園', p_snm: '士林夜市', p_snm_s: '夜市',
+    bmT: '校園平面圖', bmS: '點擊圖片可以放大。', enlarge: '放大', close: '關閉', zoomLbl: '縮放', zoomIn: '放大', zoomOut: '縮小',
+    zoomHint: '點擊地圖或按 + / − 可放大兩次，放大後可拖曳或捲動查看。',
+    altDt: '東吳大學城中校區平面圖', altWs: '東吳大學外雙溪校區平面圖', mapSrc: '資料來源：東吳大學官方網站',
+    official: '學校官網：交通位置', mapDisc: '本地圖僅供參考，最新資訊請以線上地圖或各官方網站為準。',
+    cp: '複製地址', copied: '已複製！' }
 };
 </script>
 <script src="main.js"></script>
+<script>
+(function () {
+  var Q = { dt: '25.0379917,121.5091411', ws: '東吳大學外雙溪校區', ximen: '捷運西門站', xnm: '捷運小南門站', ntuh: '捷運台大醫院站', cksst: '捷運中正紀念堂站', tms: '台北車站', cks: '中正紀念堂', shilin: '捷運士林站', npm: '國立故宮博物院', shr: '士林官邸', snm: '士林夜市' };
+  /* Downtown Campus: the exact place from https://maps.app.goo.gl/AvXyfrav26pUHGVi8 */
+  var DT_LINK = 'https://www.google.com/maps/place/%E6%9D%B1%E5%90%B3%E5%A4%A7%E5%AD%B8%E5%9F%8E%E4%B8%AD%E6%A0%A1%E5%8D%80/@25.0379917,121.5091411,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a9a09f4fc9eb:0x9c2e6c02ad4bc7eb!8m2!3d25.0379917!4d121.5091411?entry=ttu';
+  var ADDR = {
+    dt: { en: 'No. 56, Sec. 1, Guiyang St., Zhongzheng Dist., Taipei City', zh: '臺北市中正區貴陽街一段56號' },
+    ws: { en: 'No. 70, Linxi Rd., Shilin Dist., Taipei City', zh: '臺北市士林區臨溪路70號' }
+  };
+  var OFFICIAL = { en: 'https://www-en.scu.edu.tw/location_transportation', zh: 'https://www-ch.scu.edu.tw/school_map' };
+  var MAPS = {
+    en: { dt: 'assets/campus-map-downtown.webp', ws: 'assets/campus-map-waishuanghsi.webp' },
+    zh: { dt: 'assets/campus-map-downtown_chinese.jpg', ws: 'assets/campus-map-waishuanghsi_chinese.jpg' }
+  };
+  var S = { campus: 'dt', place: '', mz: 0, copied: false, zoom: '', zl: 1 };
+  var $ = function (id) { return document.getElementById(id); };
+  var copyTimer;
+
+  function lang() { return (window.GMBA && window.GMBA.lang === 'zh') ? 'zh' : 'en'; }
+  function T() { return window.PAGE_I18N[lang()]; }
+  function hl() { return lang() === 'zh' ? 'zh-TW' : 'en'; }
+  function zoomLevel() { var base = S.place ? 16 : 17; return Math.max(11, Math.min(20, base + S.mz)); }
+  /* Downtown Campus uses Google's own embed code for the exact place (EN / 中文);
+     !1d is the visible span in metres, halved or doubled by the +/- buttons */
+  function dtEmbed() {
+    var span = 3614.884551650432 * Math.pow(2, 17 - zoomLevel());
+    var name = lang() === 'zh' ? '!2z5p2x5ZCz5aSn5a245Z-O5Lit5qCh5Y2A' : '!2sSoochow%20University%20Downtown%20Campus';
+    var l = lang() === 'zh' ? 'zh-TW' : 'en';
+    return 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d' + span + '!2d121.5091411!3d25.0379917!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a9a09f4fc9eb%3A0x9c2e6c02ad4bc7eb' + name + '!5e0!3m2!1s' + l + '!2stw!4v1796375098125!5m2!1s' + l + '!2stw';
+  }
+
+  function renderMap() {
+    var k = S.place || S.campus, q = encodeURIComponent(Q[k]);
+    var src = k === 'dt' ? dtEmbed() : 'https://maps.google.com/maps?q=' + q + '&hl=' + hl() + '&z=' + zoomLevel() + '&output=embed';
+    var f = $('mp-frame');
+    if (f.getAttribute('src') !== src) f.setAttribute('src', src);
+    $('mp-link').href = k === 'dt' ? DT_LINK + '&hl=' + hl() : 'https://www.google.com/maps/search/?api=1&query=' + q + '&hl=' + hl();
+    $('mz-in').disabled = zoomLevel() >= 20;
+    $('mz-out').disabled = zoomLevel() <= 11;
+  }
+
+  function render() {
+    var t = T(), L = lang(), c = S.campus;
+    document.querySelectorAll('.mp .tabs [data-campus]').forEach(function (b) {
+      var on = b.getAttribute('data-campus') === c;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+    });
+    $('mp-wrap').setAttribute('aria-labelledby', 'tab-' + c);
+    document.querySelectorAll('.mp ul.near').forEach(function (u) { u.hidden = u.getAttribute('data-campus') !== c; });
+    document.querySelectorAll('.mp [data-place]').forEach(function (b) {
+      var on = b.getAttribute('data-place') === S.place;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('mp-back').hidden = !S.place;
+    $('mp-name').textContent = t[c];
+    $('mp-addr').textContent = ADDR[c][L];
+    $('mp-addr').lang = L === 'zh' ? 'zh-Hant' : 'en';
+    $('mp-addr-zh').textContent = ADDR[c].zh;
+    $('mp-copy').classList.toggle('done', S.copied);
+    $('mp-copy-t').textContent = S.copied ? t.copied : t.cp;
+    $('mp-official').href = OFFICIAL[L];
+    document.querySelectorAll('.mp [data-zoom]').forEach(function (b) {
+      var im = b.querySelector('img'), src = MAPS[L][b.getAttribute('data-zoom')];
+      if (im.getAttribute('src') !== src) im.setAttribute('src', src);
+    });
+    if (S.zoom) { if ($('lb-pic').getAttribute('src') !== MAPS[L][S.zoom]) $('lb-pic').setAttribute('src', MAPS[L][S.zoom]); $('lb-title').textContent = t[S.zoom]; $('lb-pic').alt = t[S.zoom === 'dt' ? 'altDt' : 'altWs']; }
+    document.querySelectorAll('.mp [data-i18n-alt]').forEach(function (im) { im.alt = t[im.getAttribute('data-i18n-alt')]; });
+    renderMap();
+  }
+
+  function copyText(text) {
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(fallback); else fallback();
+  }
+
+  /* lightbox */
+  var lastFocus = null;
+  function setZl(z) {
+    var box = $('lb-img'), pic = $('lb-pic');
+    var cx = (box.scrollLeft + box.clientWidth / 2) / (box.scrollWidth || 1), cy = (box.scrollTop + box.clientHeight / 2) / (box.scrollHeight || 1);
+    S.zl = z; pic.className = 'z' + z;
+    $('lb-pct').textContent = (z * 100) + '%';
+    [['lb-in', z >= 3], ['lb-out', z <= 1]].forEach(function (p) { var b = $(p[0]); b.classList.toggle('off', p[1]); b.setAttribute('aria-disabled', p[1] ? 'true' : 'false'); });
+    box.classList.toggle('zoomed', z > 1);
+    requestAnimationFrame(function () {
+      box.scrollLeft = cx * box.scrollWidth - box.clientWidth / 2;
+      box.scrollTop = cy * box.scrollHeight - box.clientHeight / 2;
+    });
+  }
+  function openLb(k) {
+    lastFocus = document.activeElement; S.zoom = k;
+    $('lb-pic').src = MAPS[lang()][k]; $('lb').hidden = false;
+    document.documentElement.classList.add('lb-open');
+    setZl(1); render(); $('lb-x').focus();
+  }
+  function closeLb() {
+    if (!S.zoom) return;
+    S.zoom = ''; $('lb').hidden = true; setZl(1);
+    document.documentElement.classList.remove('lb-open');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.mp .tabs [data-campus]').forEach(function (b) {
+      b.addEventListener('click', function () { S.campus = b.getAttribute('data-campus'); S.place = ''; S.mz = 0; render(); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        var o = document.querySelector('.mp .tabs [data-campus="' + (S.campus === 'dt' ? 'ws' : 'dt') + '"]'); o.click(); o.focus(); e.preventDefault();
+      });
+    });
+    document.querySelectorAll('.mp [data-place]').forEach(function (b) {
+      b.addEventListener('click', function () { S.place = b.getAttribute('data-place'); S.mz = 0; render(); });
+    });
+    $('mp-back').addEventListener('click', function () { S.place = ''; S.mz = 0; render(); });
+    $('mz-in').addEventListener('click', function () { if (zoomLevel() < 20) { S.mz++; renderMap(); } });
+    $('mz-out').addEventListener('click', function () { if (zoomLevel() > 11) { S.mz--; renderMap(); } });
+    $('mp-copy').addEventListener('click', function () {
+      copyText(ADDR[S.campus][lang()]); S.copied = true; render();
+      clearTimeout(copyTimer); copyTimer = setTimeout(function () { S.copied = false; render(); }, 2000);
+    });
+
+    document.querySelectorAll('.mp [data-zoom]').forEach(function (b) { b.addEventListener('click', function () { openLb(b.getAttribute('data-zoom')); }); });
+    $('lb-x').addEventListener('click', closeLb);
+    $('lb').addEventListener('click', function (e) { if (e.target === e.currentTarget) closeLb(); });
+    $('lb-in').addEventListener('click', function () { if (S.zl < 3) setZl(S.zl + 1); });
+    $('lb-out').addEventListener('click', function () { if (S.zl > 1) setZl(S.zl - 1); });
+    document.addEventListener('keydown', function (e) {
+      if (!S.zoom) return;
+      if (e.key === 'Escape') { closeLb(); return; }
+      if (e.key === 'Tab') {
+        var f = Array.prototype.filter.call($('lb').querySelectorAll('button'), function (b) { return !b.disabled; });
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+        else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+      }
+    });
+    /* drag to pan; a click without dragging zooms one step */
+    var box = $('lb-img'), drag = null;
+    box.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) { drag = { touch: true, x: e.clientX, y: e.clientY, moved: false }; return; }
+      drag = { x: e.clientX, y: e.clientY, sl: box.scrollLeft, st: box.scrollTop, moved: false };
+      e.preventDefault();
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 5) { drag.moved = true; if (!drag.touch) box.classList.add('dragging'); }
+      if (!drag.touch && S.zl > 1) { box.scrollLeft = drag.sl - dx; box.scrollTop = drag.st - dy; }
+    });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      var d = drag; drag = null; box.classList.remove('dragging');
+      if (!d.moved && e.target === $('lb-pic')) setZl(S.zl >= 3 ? 1 : S.zl + 1);
+    });
+    window.addEventListener('pointercancel', function () { drag = null; box.classList.remove('dragging'); });
+    render();
+  });
+  document.addEventListener('gmba:langchange', render);
+})();
+</script>
 </body>
 </html>
