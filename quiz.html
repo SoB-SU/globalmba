@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Poppins:wght@500;600;700;800&amp;family=Noto+Sans+TC:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207g">
+<link rel="stylesheet" href="styles.css?v=20261207h">
 </head>
 <body class="pg">
 <header class="top"><div class="in top-in">
@@ -25,9 +25,16 @@
 </div></header>
 
 <main>
-<section class="page-head"><div class="in">
+<section class="step-head mp-head qz-head"><div class="in arr-head"><div class="ah-txt">
   <h1 data-i18n="pageH1">Quiz</h1>
-  <div class="placeholder" data-i18n="comingSoon">Content coming soon.</div>
+  <p class="step-sub"><span data-i18n="sub1">How ready are you for Taipei?</span><br><span data-i18n="sub2">Test what you have learned on this website.</span></p>
+  <div class="qz-pills"><span data-i18n="pill1">12 questions</span><span data-i18n="pill2">About 3 minutes</span></div>
+  </div>
+  <img class="mp-hero qz-hero" src="assets/quiz-hero.webp" alt="" aria-hidden="true" width="1534" height="1024" fetchpriority="high">
+</div></section>
+
+<section class="qz-sec"><div class="in">
+  <div class="qz-card" id="qz" aria-live="polite"></div>
 </div></section>
 </main>
 
@@ -40,10 +47,224 @@
 
 <script>
 window.PAGE_I18N = {
-  en: { pageTitle: 'Quiz — GlobalMBA Program', pageH1: 'Quiz' },
-  zh: { pageTitle: '小測驗 — GlobalMBA 學生手冊', pageH1: '小測驗' }
+  en: {
+    pageTitle: 'Quiz — GlobalMBA Program', pageH1: 'Quiz',
+    sub1: 'How ready are you for Taipei?', sub2: 'Test what you have learned on this website.',
+    pill1: '12 questions', pill2: 'About 3 minutes'
+  },
+  zh: {
+    pageTitle: '小測驗 — GlobalMBA 學生手冊', pageH1: '小測驗',
+    sub1: '你準備好來台北了嗎？', sub2: '測試一下你對這個網站內容的了解。',
+    pill1: '12 題', pill2: '約 3 分鐘'
+  }
 };
 </script>
 <script src="main.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var UI = {
+    en: {
+      qOf: function (n, t) { return 'Question ' + n + ' of ' + t; },
+      score: function (s) { return 'Score ' + s; },
+      hint: 'Choose one answer.', correct: 'Correct!', wrong: 'Not quite.',
+      ansLabel: 'Correct answer: ', more: 'Learn more: ', next: 'Next question', see: 'See my score',
+      ringSub: 'correct', again: 'Try again', home: 'Back to Home',
+      youPicked: 'Your answer', isRight: 'Correct answer',
+      res: [
+        ['Excellent!', 'You are ready for Taipei. Have a great time in the GlobalMBA Program!'],
+        ['Good job!', 'You know most of the basics. Take another look at the pages for the questions you missed.'],
+        ['Keep exploring!', 'Review the pages on this website, then try the quiz again.']
+      ]
+    },
+    zh: {
+      qOf: function (n, t) { return '第 ' + n + ' 題，共 ' + t + ' 題'; },
+      score: function (s) { return '得分 ' + s; },
+      hint: '請選擇一個答案。', correct: '答對了！', wrong: '答錯了。',
+      ansLabel: '正確答案：', more: '了解更多：', next: '下一題', see: '看我的分數',
+      ringSub: '答對', again: '再試一次', home: '回到首頁',
+      youPicked: '你的答案', isRight: '正確答案',
+      res: [
+        ['太厲害了！', '你已經準備好來台北了，祝你在 GlobalMBA Program 一切順利！'],
+        ['做得很好！', '大部分的基本資訊你都知道了，答錯的題目可以再回到對應頁面看看。'],
+        ['再多看看吧！', '先瀏覽網站各頁內容，再回來挑戰一次。']
+      ]
+    }
+  };
+
+  var PAGE = {
+    before: { href: 'before.html', key: 'navBefore' },
+    daily: { href: 'daily-life.html', key: 'navDaily' },
+    map: { href: 'map.html', key: 'navMap' },
+    help: { href: 'help.html', key: 'navHelp' }
+  };
+
+  var Q = [
+    { src: 'before', ans: 2,
+      en: { q: 'You entered Taiwan visa-free. Can you later extend your stay or change to a visitor or resident visa?',
+        o: ['Yes, at any immigration office', 'Yes, if the school applies for you', 'No, this is not allowed', 'Only during typhoon season'],
+        x: 'After entering visa-free, you may not extend your stay or change to a visitor or resident visa. Make sure your visa-free stay covers your entire exchange period.' },
+      zh: { q: '你以免簽方式入境台灣，之後可以延長停留，或改換停留簽證、居留簽證嗎？',
+        o: ['可以，到任何移民署辦公室辦理', '可以，只要學校幫你申請', '不可以', '只有颱風季可以'],
+        x: '免簽入境後，期滿不得延期，也不能改換停留簽證或居留簽證。請確認免簽停留期限涵蓋整個交換期間。' } },
+    { src: 'before', ans: 1,
+      en: { q: 'The city government announces that classes are suspended because of a typhoon. What should you do?',
+        o: ['Go to campus as usual', 'Stay indoors and watch for government updates', 'Go out and buy snacks for your classmates', 'Wait at the classroom door for your instructor'],
+        x: 'Do not go to campus. Stay indoors where it is safe and watch for updates. Your instructor will let you know if a make-up class is needed.' },
+      zh: { q: '市政府宣布因颱風停課，你應該怎麼做？',
+        o: ['照常到學校', '待在室內，留意政府公告', '出門幫同學買零食', '到教室門口等老師'],
+        x: '不要到學校，待在安全的室內並留意最新公告。如果需要補課，老師會再通知。' } },
+    { src: 'before', ans: 0,
+      en: { q: 'What voltage do electrical outlets in Taiwan use?',
+        o: ['110V', '220V', '230V', '240V'],
+        x: 'Outlets in Taiwan use 110V and 60Hz, with the same two-prong plugs used in the U.S. and Canada.' },
+      zh: { q: '台灣的插座電壓是多少？',
+        o: ['110V', '220V', '230V', '240V'],
+        x: '台灣插座為 110V、60Hz，插頭是和美國、加拿大相同的雙平腳插頭。' } },
+    { src: 'before', ans: 1,
+      en: { q: 'Why is it a good idea to carry some cash in Taiwan?',
+        o: ['Credit cards do not work in Taiwan', 'Many small shops, food stalls and night markets accept cash only', 'The MRT only accepts cash', 'There are no ATMs in Taipei'],
+        x: 'Many stores accept cards and mobile payments, but many small shops, food stalls and night markets accept cash only.' },
+      zh: { q: '為什麼在台灣最好隨身帶些現金？',
+        o: ['台灣不能用信用卡', '很多小店、小吃攤和夜市只收現金', '捷運只收現金', '台北沒有提款機'],
+        x: '很多商店可以刷卡或行動支付，但不少小店、小吃攤和夜市只收現金。' } },
+    { src: 'before', ans: 3,
+      en: { q: 'Can you open a bank or post office account in Taiwan?',
+        o: ['Yes, at any bank with your passport', 'Yes, but only at a post office', 'Yes, if the school opens it for you', 'No, you cannot open one'],
+        x: 'No. Opening a bank or post office account requires an Alien Resident Certificate (ARC), which is generally available only to people staying in Taiwan for more than 180 days. Students in this program stay for a shorter time, so they cannot get an ARC.' },
+      zh: { q: '你可以在台灣開立銀行或郵局帳戶嗎？',
+        o: ['可以，帶護照到任何銀行就能辦', '可以，但只能在郵局開戶', '可以，由學校幫你開戶', '不可以'],
+        x: '不可以。在台灣開立銀行或郵局帳戶需要外僑居留證（ARC），ARC 一般只核發給在台停留超過 180 天的外籍人士。本課程同學停留時間較短，無法申請 ARC。' } },
+    { src: 'before', ans: 2,
+      en: { q: 'How do you get mobile and internet service in Taiwan?',
+        o: ['Soochow University gives you a SIM card when you arrive', 'Your student ID card includes mobile data', 'You arrange it yourself; Soochow University does not provide this service', 'The School of Business office sets up a phone plan for you'],
+        x: 'You need to arrange your own mobile and internet service. Soochow University does not provide it. You can buy an eSIM, or get a SIM card from a provider such as Chunghwa Telecom, Taiwan Mobile or Far EasTone.' },
+      zh: { q: '在台灣的手機與網路該怎麼處理？',
+        o: ['東吳大學會在你抵達時發 SIM 卡', '學生證內含行動網路', '自行申辦，東吳大學不提供這項服務', '商學院辦公室會幫你辦門號'],
+        x: '手機與網路需要自行申辦，東吳大學不提供這項服務。可以購買 eSIM，或向中華電信、台灣大哥大、遠傳電信等業者辦理 SIM 卡。' } },
+    { src: 'daily', ans: 1,
+      en: { q: 'What can your Soochow University student ID card also be used as?',
+        o: ['A credit card', 'An EasyCard, with the student fare', 'A passport', 'A SIM card'],
+        x: 'Your student ID card also works as an EasyCard with the student fare. Remember to add money to it before your first ride.' },
+      zh: { q: '東吳大學學生證還可以當什麼用？',
+        o: ['信用卡', '悠遊卡，並享有學生票價', '護照', 'SIM 卡'],
+        x: '學生證也可以當悠遊卡使用，並享有學生票價。第一次搭乘前記得先儲值。' } },
+    { src: 'daily', ans: 1,
+      en: { q: 'You want to pay for a city bus in cash. What should you do?',
+        o: ['Pay with a large bill and get change', 'Have the exact change ready', 'Pay the driver after you get off', 'Pay at the next MRT station'],
+        x: 'Have the exact change ready, because drivers cannot give change. You can also tap a smart card when you get on and off.' },
+      zh: { q: '搭公車想付現金，應該怎麼做？',
+        o: ['給大鈔，讓司機找零', '準備好剛好的零錢', '下車後再付給司機', '到下一個捷運站再付'],
+        x: '請準備好剛好的零錢，因為司機無法找零。也可以用電子票證，上下車各刷一次。' } },
+    { src: 'map', ans: 0,
+      en: { q: 'Where is the School of Business office?',
+        o: ['Room 2126, 1F, Twanmoh Memorial Building (Building 2)', 'Room 6105, Sixth Building', 'Room 5117, Fifth Building', 'Room 2610, Building 2'],
+        x: 'The School of Business office is in Room 2126, 1F, Twanmoh Memorial Building (Building 2), Downtown Campus.' },
+      zh: { q: '商學院辦公室在哪裡？',
+        o: ['鑄秋大樓(第二大樓)1 樓 2126 室', '第六大樓 6105 室', '第五大樓 5117 室', '第二大樓 2610 室'],
+        x: '商學院辦公室在城中校區鑄秋大樓(第二大樓)1 樓 2126 室。' } },
+    { src: 'map', ans: 1,
+      en: { q: 'Which two MRT stations are closest to the Downtown Campus?',
+        o: ['Taipei Main and Shandao Temple', 'Ximen and Xiaonanmen', 'Zhongshan and Beimen', 'Zhongxiao Fuxing and Dongmen'],
+        x: 'Ximen Station (Bannan Line and Songshan–Xindian Line) and Xiaonanmen Station (Songshan–Xindian Line) are both within walking distance of the Downtown Campus.' },
+      zh: { q: '離城中校區最近的兩個捷運站是哪兩站？',
+        o: ['台北車站和善導寺站', '西門站和小南門站', '中山站和北門站', '忠孝復興站和東門站'],
+        x: '西門站（板南線、松山新店線）和小南門站（松山新店線）都在城中校區步行可到的範圍內。' } },
+    { src: 'help', ans: 1,
+      en: { q: 'Which number do you call for an ambulance anywhere in Taiwan?',
+        o: ['110', '119', '911', '112'],
+        x: 'Call 119 for an ambulance or fire. Dial 119 directly from any phone; no country code is needed. Call 110 for the police.' },
+      zh: { q: '在台灣叫救護車要打幾號？',
+        o: ['110', '119', '911', '112'],
+        x: '救護車和消防打 119，直接撥 119 即可，不需加國碼。警察打 110。' } },
+    { src: 'help', ans: 1,
+      en: { q: 'You want to claim accident insurance, but your medical certificate only says “normal.” What happens?',
+        o: ['The claim is paid in full', 'The claim will not be paid', 'Half of the claim is paid', 'The claim is paid the next day'],
+        x: 'The medical certificate must state your condition. If it only says “normal” or “no abnormality,” the claim will not be paid. Claims take about one month to process. Visits to a psychiatry clinic are covered, but psychological counseling is not.' },
+      zh: { q: '申請意外保險理賠，但診斷證明書上只寫「正常」，會怎樣？',
+        o: ['全額理賠', '不予理賠', '理賠一半', '隔天就理賠'],
+        x: '診斷證明書一定要寫出你的狀況；只寫「正常」或「無異常」不予理賠。理賠大約需要一個月。精神科門診可以理賠，但心理諮商不理賠。' } }
+  ];
+
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var ICON_NO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  var S = { i: 0, pick: null, score: 0, done: false };
+  var box = document.getElementById('qz');
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function render(focusSel) {
+    var L = window.GMBA.lang === 'zh' ? 'zh' : 'en', u = UI[L], t = window.GMBA.t || {};
+    var html;
+    if (S.done) {
+      var n = Q.length, pct = S.score / n, r = 54, c = 2 * Math.PI * r;
+      var band = S.score >= 11 ? 0 : S.score >= 8 ? 1 : 2;
+      html = '<div class="qz-res">' +
+        '<div class="qz-ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="' + r + '" class="rt"/>' +
+        '<circle cx="64" cy="64" r="' + r + '" class="rf" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + (c * (1 - pct)).toFixed(2) + '"/></svg>' +
+        '<div class="qz-rn"><b>' + S.score + '/' + n + '</b><span>' + u.ringSub + '</span></div></div>' +
+        '<h2 class="qz-rt" tabindex="-1">' + u.res[band][0] + '</h2>' +
+        '<p class="qz-rd">' + u.res[band][1] + '</p>' +
+        '<div class="qz-ra"><button type="button" class="qz-btn" id="qz-again">' + u.again + '</button>' +
+        '<a class="qz-btn qz-ol" href="index.html">' + u.home + '</a></div></div>';
+    } else {
+      var q = Q[S.i], d = q[L], answered = S.pick !== null, ok = S.pick === q.ans;
+      html = '<div class="qz-top"><span class="qz-n">' + u.qOf(S.i + 1, Q.length) + '</span><span class="qz-s">' + u.score(S.score) + '</span></div>' +
+        '<div class="qz-bar"><span style="width:' + ((S.i + (answered ? 1 : 0)) / Q.length * 100) + '%"></span></div>' +
+        '<h2 class="qz-q" tabindex="-1">' + esc(d.q) + '</h2><div class="qz-opts">';
+      d.o.forEach(function (o, k) {
+        var cls = 'qz-o', mark = '', sr = '';
+        if (answered) {
+          if (k === q.ans) { cls += ' is-ok'; mark = '<span class="qz-mk">' + ICON_OK + '</span>'; sr = ' (' + u.isRight + ')'; }
+          else if (k === S.pick) { cls += ' is-no'; mark = '<span class="qz-mk">' + ICON_NO + '</span>'; sr = ' (' + u.youPicked + ')'; }
+          else cls += ' is-dim';
+        }
+        html += '<button type="button" class="' + cls + '" data-k="' + k + '"' + (answered ? ' disabled' : '') + '>' +
+          '<span class="qz-l">' + LETTERS[k] + '</span><span class="qz-ot">' + esc(o) + '<span class="sr">' + sr + '</span></span>' + mark + '</button>';
+      });
+      html += '</div>';
+      if (!answered) {
+        html += '<p class="qz-hint">' + u.hint + '</p>';
+      } else {
+        var p = PAGE[q.src];
+        html += '<div class="qz-fb ' + (ok ? 'ok' : 'no') + '"><b class="qz-ft">' + (ok ? u.correct : u.wrong) + '</b>' +
+          (ok ? '' : '<p class="qz-ca">' + u.ansLabel + LETTERS[q.ans] + '. ' + esc(d.o[q.ans]) + '</p>') +
+          '<p class="qz-x">' + esc(d.x) + '</p>' +
+          '<a class="qz-more" href="' + p.href + '">' + u.more + esc(t[p.key] || '') + ' <span aria-hidden="true">→</span></a></div>' +
+          '<div class="qz-nx"><button type="button" class="qz-btn" id="qz-next">' + (S.i === Q.length - 1 ? u.see : u.next) + '</button></div>';
+      }
+    }
+    box.innerHTML = html;
+    if (focusSel) { var f = box.querySelector(focusSel); if (f) f.focus(); }
+  }
+
+  box.addEventListener('click', function (e) {
+    var o = e.target.closest('.qz-o');
+    if (o && S.pick === null && !S.done) {
+      S.pick = +o.getAttribute('data-k');
+      if (S.pick === Q[S.i].ans) S.score++;
+      render('#qz-next');
+      return;
+    }
+    if (e.target.closest('#qz-next')) {
+      if (S.i === Q.length - 1) { S.done = true; render('.qz-rt'); }
+      else { S.i++; S.pick = null; render('.qz-q'); }
+      return;
+    }
+    if (e.target.closest('#qz-again')) {
+      S = { i: 0, pick: null, score: 0, done: false };
+      render('.qz-q');
+    }
+  });
+
+  document.addEventListener('gmba:langchange', function () { render(); });
+  render();
+})();
+</script>
 </body>
 </html>
