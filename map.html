@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Poppins:wght@500;600;700;800&amp;family=Noto+Sans+TC:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261207c">
 </head>
 <body class="pg">
 <header class="top"><div class="in top-in">
@@ -25,19 +25,18 @@
 </div></header>
 
 <main>
-<section class="step-head mp-head"><div class="in arr-head"><div class="ah-txt">
+<section class="step-head mp-head map-head"><div class="in arr-head"><div class="ah-txt mp">
   <h1 data-i18n="pageH1">Map</h1>
   <p class="step-sub" data-i18n-html="pageSub">Find the School of Business<br>and explore the area around campus.</p>
+  <div class="addr">
+    <span class="addr-ic"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg></span>
+    <div><h2 data-i18n="school">School of Business, Soochow University</h2><p class="room" data-i18n="room">Room 2126, 1F, Twanmoh Memorial Building (Building 2), Downtown Campus</p><p class="ofh"><b data-i18n="ofHoursK">Office hours</b><span data-i18n="ofHours">Mon.–Thu., 8:00 a.m. – 12:00 p.m. and 1:00 – 4:00 p.m.</span></p></div>
+  </div>
   </div>
   <img class="mp-hero" src="assets/map-hero.webp" alt="" aria-hidden="true" width="1100" height="659" fetchpriority="high">
 </div></section>
 
 <section><div class="in mp">
-  <div class="addr">
-    <span class="addr-ic"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg></span>
-    <div><h2 data-i18n="school">School of Business, Soochow University</h2><p class="room" data-i18n="room">Room 2126, 1F, Twanmoh Memorial Building (Building 2), Downtown Campus</p></div>
-  </div>
-
   <h2 class="sec-t" data-i18n="imT">Interactive map</h2>
   <p class="sec-s" data-i18n="imS">Switch between our two campuses, or tap a nearby place to see where it is.</p>
   <div class="tabs" role="tablist" aria-label="Campus" data-i18n-aria="campusTabs">
@@ -121,7 +120,7 @@ window.PAGE_I18N = {
     zoomHint: 'Tap the map or use + / − to zoom in up to 2 times. Drag or scroll to move around.',
     altDt: 'Soochow University Downtown Campus map', altWs: 'Soochow University Waishuanghsi Campus map', mapSrc: 'Source: Soochow University official website',
     official: 'Official location & transportation info', mapDisc: 'This map is for reference only. For the latest information, please check online maps or official websites.',
-    cp: 'Copy address', copied: 'Copied!' },
+    cp: 'Copy address', copied: 'Copied!', ofHoursK: 'Office hours', ofHours: 'Mon.–Thu., 8:00 a.m. – 12:00 p.m. and 1:00 – 4:00 p.m.' },
   zh: { pageTitle: '地圖 — GlobalMBA 學生手冊', pageH1: '地圖', pageSub: '找到商學院的位置，<br>也認識校園周邊環境。',
     school: '東吳大學商學院', room: '城中校區 鑄秋大樓(第二大樓)1 樓 2126 室',
     imT: '互動地圖', imS: '切換兩個校區，或點選周邊地點，看看它在哪裡。', campusTabs: '校區',
@@ -136,7 +135,7 @@ window.PAGE_I18N = {
     zoomHint: '點擊地圖或按 + / − 可放大兩次，放大後可拖曳或捲動查看。',
     altDt: '東吳大學城中校區平面圖', altWs: '東吳大學外雙溪校區平面圖', mapSrc: '資料來源：東吳大學官方網站',
     official: '學校官網：交通位置', mapDisc: '本地圖僅供參考，最新資訊請以線上地圖或各官方網站為準。',
-    cp: '複製地址', copied: '已複製！' }
+    cp: '複製地址', copied: '已複製！', ofHoursK: '辦公時間', ofHours: '週一至週四 8:00–12:00、13:00–16:00' }
 };
 </script>
 <script src="main.js"></script>
