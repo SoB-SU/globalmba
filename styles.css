@@ -614,6 +614,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .map-head .addr{margin-top:28px}
 .map-head .addr h2{font-size:26px}
 .mp .ofh{margin:12px 0 0;font-size:16px;line-height:1.5;color:#46596a}
-.mp .ofh b{display:block;font-size:20px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#004a6d}
+.mp .ofh b{display:block;font-size:20px;font-weight:800;color:#004a6d}
 .mp .ofh span{display:block;margin-top:2px}
+.map-head .addr h2{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:8px}
+.mp .sob-map{text-decoration:none;letter-spacing:0}
 @media (max-width:860px){.map-head .mp-hero{width:calc(100% + 16px);margin-right:-16px}.map-head .addr h2{font-size:23px}.mp .ofh b{font-size:18px}}

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Poppins:wght@500;600;700;800&amp;family=Noto+Sans+TC:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207c">
+<link rel="stylesheet" href="styles.css?v=20261207g">
 </head>
 <body class="pg">
 <header class="top"><div class="in top-in">
@@ -30,14 +30,14 @@
   <p class="step-sub" data-i18n-html="pageSub">Find the School of Business<br>and explore the area around campus.</p>
   <div class="addr">
     <span class="addr-ic"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg></span>
-    <div><h2 data-i18n="school">School of Business, Soochow University</h2><p class="room" data-i18n="room">Room 2126, 1F, Twanmoh Memorial Building (Building 2), Downtown Campus</p><p class="ofh"><b data-i18n="ofHoursK">Office hours</b><span data-i18n="ofHours">Mon.–Thu., 8:00 a.m. – 12:00 p.m. and 1:00 – 4:00 p.m.</span></p></div>
+    <div><h2><span data-i18n="school">School of Business, Soochow University</span><a class="cp sob-map" id="mp-sob-map" href="https://www.google.com/maps/place/@25.0381648,121.5074128,17z/data=!4m2!3m1!1s0x3442a9a09f18373d:0x8b3995740f4a5d7d?hl=en" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="sobMap">Open in Google Maps</span></a></h2><p class="room" data-i18n="room">Room 2126, 1F, Twanmoh Memorial Building (Building 2), Downtown Campus</p><p class="ofh"><b data-i18n="ofHoursK">Office Hours</b><span data-i18n="ofHours">Mon.–Thu., 8:00 a.m. – 12:00 p.m. and 1:00 – 4:00 p.m.</span></p></div>
   </div>
   </div>
   <img class="mp-hero" src="assets/map-hero.webp" alt="" aria-hidden="true" width="1100" height="659" fetchpriority="high">
 </div></section>
 
 <section><div class="in mp">
-  <h2 class="sec-t" data-i18n="imT">Interactive map</h2>
+  <h2 class="sec-t" data-i18n="imT">Interactive Map</h2>
   <p class="sec-s" data-i18n="imS">Switch between our two campuses, or tap a nearby place to see where it is.</p>
   <div class="tabs" role="tablist" aria-label="Campus" data-i18n-aria="campusTabs">
     <button type="button" role="tab" id="tab-dt" class="on" aria-selected="true" aria-controls="mp-wrap" data-campus="dt" data-i18n="dt">Downtown Campus</button>
@@ -74,7 +74,7 @@
     </aside>
   </div>
 
-  <h2 class="sec-t" data-i18n="bmT">Campus building maps</h2>
+  <h2 class="sec-t" data-i18n="bmT">Campus Building Maps</h2>
   <p class="sec-s" data-i18n="bmS">Tap a map to enlarge it.</p>
   <div class="bmaps">
     <button type="button" class="bm" data-zoom="dt"><div class="ph"><img src="assets/campus-map-downtown.webp" alt="Soochow University Downtown Campus map" data-i18n-alt="altDt" width="1284" height="902" loading="lazy"></div><div class="cap"><b data-i18n="dt">Downtown Campus</b><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="enlarge">Enlarge</span></span></div></button>
@@ -108,7 +108,7 @@
 window.PAGE_I18N = {
   en: { pageTitle: 'Map — GlobalMBA Program', pageH1: 'Map', pageSub: 'Find the School of Business<br>and explore the area around campus.',
     school: 'School of Business, Soochow University', room: 'Room 2126, 1F, Twanmoh Memorial Building (Building 2), Downtown Campus',
-    imT: 'Interactive map', imS: 'Switch between our two campuses, or tap a nearby place to see where it is.', campusTabs: 'Campus',
+    imT: 'Interactive Map', imS: 'Switch between our two campuses, or tap a nearby place to see where it is.', campusTabs: 'Campus',
     dt: 'Downtown Campus', ws: 'Waishuanghsi Campus', mapTitle: 'Google Map', campusK: 'Campus address', back: 'Back to campus',
     fbT: 'The map could not be loaded.', openGm: 'Open in Google Maps', nearT: 'Nearby places', nearS: 'Tap a place to show it on the map.',
     p_ximen: 'Ximen Station', p_ximen_s: 'Bannan Line · Songshan–Xindian Line', p_xnm: 'Xiaonanmen Station', p_xnm_s: 'Songshan–Xindian Line',
@@ -116,11 +116,11 @@ window.PAGE_I18N = {
     p_tms: 'Taipei Main Station', p_tms_s: 'MRT, Taiwan Railway, HSR, Airport MRT', p_cks: 'Chiang Kai-shek Memorial Hall', p_cks_s: 'Landmark',
     p_shilin: 'Shilin Station', p_shilin_s: 'Tamsui–Xinyi Line', p_npm: 'National Palace Museum', p_npm_s: 'Landmark',
     p_shr: 'Chiang Kai-shek Shilin Residence', p_shr_s: 'Landmark · Gardens', p_snm: 'Shilin Night Market', p_snm_s: 'Night market',
-    bmT: 'Campus building maps', bmS: 'Tap a map to enlarge it.', enlarge: 'Enlarge', close: 'Close', zoomLbl: 'Zoom', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+    bmT: 'Campus Building Maps', bmS: 'Tap a map to enlarge it.', enlarge: 'Enlarge', close: 'Close', zoomLbl: 'Zoom', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
     zoomHint: 'Tap the map or use + / − to zoom in up to 2 times. Drag or scroll to move around.',
     altDt: 'Soochow University Downtown Campus map', altWs: 'Soochow University Waishuanghsi Campus map', mapSrc: 'Source: Soochow University official website',
     official: 'Official location & transportation info', mapDisc: 'This map is for reference only. For the latest information, please check online maps or official websites.',
-    cp: 'Copy address', copied: 'Copied!', ofHoursK: 'Office hours', ofHours: 'Mon.–Thu., 8:00 a.m. – 12:00 p.m. and 1:00 – 4:00 p.m.' },
+    cp: 'Copy address', copied: 'Copied!', ofHoursK: 'Office Hours', ofHours: 'Mon.–Thu., 8:00 a.m. – 12:00 p.m. and 1:00 – 4:00 p.m.', sobMap: 'Open in Google Maps' },
   zh: { pageTitle: '地圖 — GlobalMBA 學生手冊', pageH1: '地圖', pageSub: '找到商學院的位置，<br>也認識校園周邊環境。',
     school: '東吳大學商學院', room: '城中校區 鑄秋大樓(第二大樓)1 樓 2126 室',
     imT: '互動地圖', imS: '切換兩個校區，或點選周邊地點，看看它在哪裡。', campusTabs: '校區',
@@ -135,7 +135,7 @@ window.PAGE_I18N = {
     zoomHint: '點擊地圖或按 + / − 可放大兩次，放大後可拖曳或捲動查看。',
     altDt: '東吳大學城中校區平面圖', altWs: '東吳大學外雙溪校區平面圖', mapSrc: '資料來源：東吳大學官方網站',
     official: '學校官網：交通位置', mapDisc: '本地圖僅供參考，最新資訊請以線上地圖或各官方網站為準。',
-    cp: '複製地址', copied: '已複製！', ofHoursK: '辦公時間', ofHours: '週一至週四 8:00–12:00、13:00–16:00' }
+    cp: '複製地址', copied: '已複製！', ofHoursK: '辦公時間', ofHours: '週一至週四 8:00–12:00、13:00–16:00', sobMap: '在 Google 地圖開啟' }
 };
 </script>
 <script src="main.js"></script>
@@ -200,6 +200,7 @@ window.PAGE_I18N = {
     $('mp-copy').classList.toggle('done', S.copied);
     $('mp-copy-t').textContent = S.copied ? t.copied : t.cp;
     $('mp-official').href = OFFICIAL[L];
+    $('mp-sob-map').href = SOB_MAP + (L === 'zh' ? 'zh-TW' : 'en');
     document.querySelectorAll('.mp [data-zoom]').forEach(function (b) {
       var im = b.querySelector('img'), src = MAPS[L][b.getAttribute('data-zoom')];
       if (im.getAttribute('src') !== src) im.setAttribute('src', src);
@@ -208,6 +209,8 @@ window.PAGE_I18N = {
     document.querySelectorAll('.mp [data-i18n-alt]').forEach(function (im) { im.alt = t[im.getAttribute('data-i18n-alt')]; });
     renderMap();
   }
+
+  var SOB_MAP = 'https://www.google.com/maps/place/@25.0381648,121.5074128,17z/data=!4m2!3m1!1s0x3442a9a09f18373d:0x8b3995740f4a5d7d?hl=';
 
   function copyText(text) {
     function fallback() {
