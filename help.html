@@ -11,6 +11,15 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="pg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+</svg>
 <header class="top"><div class="in top-in">
   <a class="brandbox" href="index.html"><img src="assets/scu-business-logo.png" alt="School of Business, Soochow University — AACSB accredited" width="2305" height="418"><span class="brand">GlobalMBA Program</span></a>
   <nav class="nav" aria-label="Main" data-i18n-aria="mainNav">
@@ -25,9 +34,92 @@
 </div></header>
 
 <main>
-<section class="page-head"><div class="in">
+<section class="step-head mp-head"><div class="in arr-head"><div class="ah-txt">
   <h1 data-i18n="pageH1">Help</h1>
-  <div class="placeholder" data-i18n="comingSoon">Content coming soon.</div>
+  <p class="step-sub" data-i18n-html="pageSub">Who to call in an emergency<br>and where to get medical care.</p>
+  <nav class="hjump" aria-label="On this page" data-i18n-aria="jumpAria"><a class="j1" href="#emergency" data-i18n="eT">Emergency Contacts</a><a class="j2" href="#medical" data-i18n="mT">Medical Services</a><a class="j3" href="#insurance" data-i18n="iT">Accident Insurance</a></nav>
+  </div>
+  <img class="mp-hero hp-hero" src="assets/help-hero.webp" alt="" aria-hidden="true" width="1100" height="695" fetchpriority="high">
+</div></section>
+
+<section><div class="in hp">
+<!-- Emergency -->
+<h2 class="sec-t" id="emergency" data-i18n="eT">Emergency Contacts</h2>
+<p class="sec-s" data-i18n="eS">Save these numbers in your phone before you need them.</p>
+<section class="card emg">
+  <div class="ch"><span class="mi"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span><h3><span class="k" data-i18n="e24">24-hour emergency contact</span><span data-i18n="csc">Campus Security Center</span></h3></div>
+  <div class="camps">
+    <div class="camp"><h4 data-i18n="dt">Downtown Campus</h4>
+      <a class="call" href="tel:+886223890952"><span class="ci"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="cl" data-i18n="telL">Tel</span><span class="cn">+886-2-2389-0952</span></span></a>
+      <a class="call" href="tel:+886910270060"><span class="ci"><svg width="18" height="18" aria-hidden="true"><use href="#i-mobile"/></svg></span><span><span class="cl" data-i18n="mobL">Mobile</span><span class="cn">+886-910-270-060</span></span></a>
+    </div>
+    <div class="camp"><h4 data-i18n="ws">Waishuanghsi Campus</h4>
+      <a class="call" href="tel:+886228817734"><span class="ci"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="cl" data-i18n="telL">Tel</span><span class="cn">+886-2-2881-7734</span></span></a>
+      <a class="call" href="tel:+886910270050"><span class="ci"><svg width="18" height="18" aria-hidden="true"><use href="#i-mobile"/></svg></span><span><span class="cl" data-i18n="mobL">Mobile</span><span class="cn">+886-910-270-050</span></span></a>
+    </div>
+  </div>
+  <div class="mail"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="mailL">Email (both campuses):</span><a href="mailto:csrc@scu.edu.tw">csrc@scu.edu.tw</a></div>
+  <div class="n119"><span data-i18n="n119">Anywhere in Taiwan:</span><a href="tel:119"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg><b>119</b><span data-i18n="amb">Ambulance / Fire</span></a><a href="tel:110"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg><b>110</b><span data-i18n="pol">Police</span></a></div>
+</section>
+
+<!-- Medical -->
+<h2 class="sec-t" id="medical" data-i18n="mT">Medical Services</h2>
+<p class="sec-s" data-i18n="mS">Get care on campus, or visit a hospital nearby.</p>
+<section class="card med">
+  <div class="ch"><span class="mi"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><h3 data-i18n="onT">On-campus medical services</h3></div>
+  <p><span data-i18n="on1">Both campuses offer basic medical care and health support through the </span><a class="tl" id="hcc-link" href="https://web-en.scu.edu.tw/hcc" target="_blank" rel="noopener" data-i18n="hcc">Health and Counseling Center</a><span data-i18n="on2">.</span></p>
+  <div class="hours">
+    <div class="hr"><span class="hl" data-i18n="hSem">During the semester</span><span class="hv" data-i18n="hSemV">Mon.–Fri., 8:30 a.m. – 9:30 p.m.</span></div>
+    <div class="hr"><span class="hl" data-i18n="hBrk">Winter and summer breaks</span><span class="hv" data-i18n="hBrkV">Mon.–Thu., 8:30 a.m. – 12:00 p.m. and 1:30 – 4:00 p.m.</span></div>
+  </div>
+  <div class="locs">
+    <div class="loc"><h4 data-i18n="dt">Downtown Campus</h4><p class="rm" data-i18n="dtRoom">Room 6105, 1F, Sixth Building</p><a class="tel" href="tel:+886223111531,2381"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg><span class="nw">+886-2-2311-1531</span><small><span data-i18n="ext">ext.</span> 2381–2383</small></a></div>
+    <div class="loc"><h4 data-i18n="ws">Waishuanghsi Campus</h4><p class="rm" data-i18n="wsRoom">Room C111, 1F, Nall Memorial Hall</p><a class="tel" href="tel:+886228819471,7522"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg><span class="nw">+886-2-2881-9471</span><small><span data-i18n="ext">ext.</span> 7522–7525</small></a></div>
+  </div>
+</section>
+
+<section class="card med">
+  <div class="ch"><span class="mi"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7l8-4 8 4v14"/><path d="M12 9v5M9.5 11.5h5M9 21v-4h6v4"/></svg></span><h3 data-i18n="offT">Off-campus medical services</h3></div>
+  <p data-i18n="off1">There are many public and private hospitals and clinics near both campuses. Here are the major hospitals near each campus.</p>
+  <div class="warn"><svg width="20" height="20" aria-hidden="true"><use href="#i-warn"/></svg><span data-i18n="nhi">If you need medical treatment before you are enrolled in Taiwan’s National Health Insurance (NHI) program, you will have to pay the full cost yourself.</span></div>
+  <div class="hg"><h4 data-i18n="dtNear">Near the Downtown Campus</h4><div class="hosp">
+    <div class="hc"><b data-i18n="h_hp">Taipei City Hospital, Heping Branch</b><span class="ad" data-i18n="h_hp_a">No. 33, Sec. 2, Zhonghua Rd., Zhongzheng Dist., Taipei City</span><div class="acts"><a class="c1" href="tel:+886223889595"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>+886-2-2388-9595</a><a class="c2" data-hosp="hp" href="#" target="_blank" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="onMap">Map</span></a></div></div>
+    <div class="hc"><b data-i18n="h_fe">Far Eastern Polyclinic</b><span class="ad" data-i18n="h_fe_a">No. 8-14, Yongsui St., Zhongzheng Dist., Taipei City</span><div class="acts"><a class="c1" href="tel:+886223111525"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>+886-2-2311-1525</a><a class="c2" data-hosp="fe" href="#" target="_blank" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="onMap">Map</span></a></div></div>
+  </div></div>
+  <div class="hg"><h4 data-i18n="wsNear">Near the Waishuanghsi Campus</h4><div class="hosp">
+    <div class="hc"><b data-i18n="h_sk">Shin Kong Wu Ho-Su Memorial Hospital</b><span class="ad" data-i18n="h_sk_a">No. 95, Wenchang Rd., Shilin Dist., Taipei City</span><div class="acts"><a class="c1" href="tel:+886228332211"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>+886-2-2833-2211</a><a class="c2" data-hosp="sk" href="#" target="_blank" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="onMap">Map</span></a></div></div>
+    <div class="hc"><b data-i18n="h_vg">Taipei Veterans General Hospital</b><span class="ad" data-i18n="h_vg_a">No. 201, Sec. 2, Shipai Rd., Beitou Dist., Taipei City</span><div class="acts"><a class="c1" href="tel:+886228712121"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>+886-2-2871-2121</a><a class="c2" data-hosp="vg" href="#" target="_blank" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="onMap">Map</span></a></div></div>
+    <div class="hc"><b data-i18n="h_ym">Taipei City Hospital, Yangming Branch</b><span class="ad" data-i18n="h_ym_a">No. 105, Yusheng St., Shilin Dist., Taipei City</span><div class="acts"><a class="c1" href="tel:+886228353456"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>+886-2-2835-3456</a><a class="c2" data-hosp="ym" href="#" target="_blank" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="onMap">Map</span></a></div></div>
+  </div></div>
+</section>
+
+<!-- Insurance -->
+<h2 class="sec-t" id="insurance" data-i18n="iT">Accident Insurance</h2>
+<p class="sec-s" data-i18n="iS">How to make a claim, and the full policy documents.</p>
+<section class="card ins">
+  <div class="ch"><span class="mi"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><h3 data-i18n="iCard">Group accident insurance</h3><span class="must" data-i18n="must">MANDATORY</span></div>
+  <div class="ilead"><b data-i18n="iLead">Accident insurance is mandatory for all exchange students.</b><span data-i18n="iLead2">The premium is calculated by the month, and any part of a month counts as a full month. GlobalMBA students stay for about 40 days, so you will be insured for two months.</span></div>
+  <div class="iclaim"><h4 class="ih" data-i18n="clT">How to make a claim</h4>
+    <ol class="steps">
+      <li><b data-i18n="s1">See a doctor</b><span data-i18n="s1d">You can go to any hospital or clinic, and pay for your visit first.</span></li>
+      <li><b data-i18n="s2">Get two documents from the hospital</b><span data-i18n="s2d">A medical certificate in Chinese (診斷證明書) and the receipt for your visit.</span></li>
+      <li><b data-i18n="s3">Bring them to the office</b><span data-i18n="s3d">Go to Room 2126, 1F, School of Business, Downtown Campus, and fill in the insurance claim form and letter of authorization with the staff in charge.</span></li>
+    </ol>
+    <ul class="yn">
+      <li class="y"><svg width="24" height="24" aria-hidden="true"><use href="#i-yes"/></svg><span data-i18n="yn1">Any hospital or clinic is OK. There is no designated hospital.</span></li>
+      <li class="y"><svg width="24" height="24" aria-hidden="true"><use href="#i-yes"/></svg><span data-i18n="yn4">Visits to a psychiatry clinic are covered.</span></li>
+      <li class="n"><svg width="24" height="24" aria-hidden="true"><use href="#i-no"/></svg><span data-i18n="yn2">The medical certificate must state your condition. If it only says “normal” or “no abnormality,” the claim will not be paid.</span></li>
+      <li class="n"><svg width="24" height="24" aria-hidden="true"><use href="#i-no"/></svg><span data-i18n="yn3">Psychological counseling is not covered.</span></li>
+    </ul>
+  </div>
+  <div class="time"><svg width="20" height="20" aria-hidden="true"><use href="#i-warn"/></svg><div><b><mark class="hl" data-i18n-html="tmT">Claims take about <span class="red">one month</span> to process.</mark></b><span class="td" data-i18n="tmD">If you might leave Taiwan before the payment arrives, think about how you will receive it, and discuss this with the staff when you fill in the claim forms.</span></div></div>
+  <h4 class="ih ih-docs" data-i18n="docT">Policy documents (PDF)</h4>
+  <div class="docs">
+    <a class="doc" href="assets/docs/insurance-package-brief.pdf" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#i-pdf"/></svg><span><b data-i18n="d1">Insurance package summary</b><small data-i18n="d1s">English summary + coverage table</small></span></a>
+    <a class="doc" href="assets/docs/accident-medical-rider-en.pdf" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#i-pdf"/></svg><span><b data-i18n="d2">Accident medical rider (English)</b><small data-i18n="d2s">Unofficial translation, for reference</small></span></a>
+    <a class="doc" href="assets/docs/accident-medical-rider-zh.pdf" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#i-pdf"/></svg><span><b data-i18n="d3">Accident medical rider (Chinese)</b><small data-i18n="d3s">Official policy terms</small></span></a>
+  </div>
+</section>
 </div></section>
 </main>
 
@@ -40,10 +132,82 @@
 
 <script>
 window.PAGE_I18N = {
-  en: { pageTitle: 'Help — GlobalMBA Program', pageH1: 'Help' },
-  zh: { pageTitle: 'Help — GlobalMBA 學生手冊', pageH1: 'Help' }
+  en: { pageTitle: 'Help — GlobalMBA Program', pageH1: 'Help', pageSub: 'Who to call in an emergency<br>and where to get medical care.', jumpAria: 'On this page',
+    eT: 'Emergency Contacts', eS: 'Save these numbers in your phone before you need them.',
+    e24: '24-hour emergency contact', csc: 'Campus Security Center', dt: 'Downtown Campus', ws: 'Waishuanghsi Campus',
+    telL: 'Tel', mobL: 'Mobile', mailL: 'Email (both campuses):', n119: 'Anywhere in Taiwan:', amb: 'Ambulance / Fire', pol: 'Police',
+    mT: 'Medical Services', mS: 'Get care on campus, or visit a hospital nearby.',
+    onT: 'On-campus medical services', on1: 'Both campuses offer basic medical care and health support through the ', hcc: 'Health and Counseling Center', on2: '.',
+    hSem: 'During the semester', hSemV: 'Mon.–Fri., 8:30 a.m. – 9:30 p.m.', hBrk: 'Winter and summer breaks', hBrkV: 'Mon.–Thu., 8:30 a.m. – 12:00 p.m. and 1:30 – 4:00 p.m.',
+    dtRoom: 'Room 6105, 1F, Sixth Building', wsRoom: 'Room C111, 1F, Nall Memorial Hall', ext: 'ext.',
+    offT: 'Off-campus medical services', off1: 'There are many public and private hospitals and clinics near both campuses. Here are the major hospitals near each campus.',
+    nhi: 'If you need medical treatment before you are enrolled in Taiwan’s National Health Insurance (NHI) program, you will have to pay the full cost yourself.',
+    dtNear: 'Near the Downtown Campus', wsNear: 'Near the Waishuanghsi Campus', onMap: 'Map',
+    h_hp: 'Taipei City Hospital, Heping Branch', h_hp_a: 'No. 33, Sec. 2, Zhonghua Rd., Zhongzheng Dist., Taipei City',
+    h_fe: 'Far Eastern Polyclinic', h_fe_a: 'No. 8-14, Yongsui St., Zhongzheng Dist., Taipei City',
+    h_sk: 'Shin Kong Wu Ho-Su Memorial Hospital', h_sk_a: 'No. 95, Wenchang Rd., Shilin Dist., Taipei City',
+    h_vg: 'Taipei Veterans General Hospital', h_vg_a: 'No. 201, Sec. 2, Shipai Rd., Beitou Dist., Taipei City',
+    h_ym: 'Taipei City Hospital, Yangming Branch', h_ym_a: 'No. 105, Yusheng St., Shilin Dist., Taipei City',
+    iT: 'Accident Insurance', iS: 'How to make a claim, and the full policy documents.', iCard: 'Group accident insurance', must: 'MANDATORY',
+    iLead: 'Accident insurance is mandatory for all exchange students.', iLead2: 'The premium is calculated by the month, and any part of a month counts as a full month. GlobalMBA students stay for about 40 days, so you will be insured for two months.',
+    clT: 'How to make a claim',
+    s1: 'See a doctor', s1d: 'You can go to any hospital or clinic, and pay for your visit first.',
+    s2: 'Get two documents from the hospital', s2d: 'A medical certificate in Chinese (診斷證明書) and the receipt for your visit.',
+    s3: 'Bring them to the office', s3d: 'Go to Room 2126, 1F, School of Business, Downtown Campus, and fill in the insurance claim form and letter of authorization with the staff in charge.',
+    yn1: 'Any hospital or clinic is OK. There is no designated hospital.', yn2: 'The medical certificate must state your condition. If it only says “normal” or “no abnormality,” the claim will not be paid.',
+    yn3: 'Psychological counseling is not covered.', yn4: 'Visits to a psychiatry clinic are covered.',
+    tmT: 'Claims take about <span class="red">one month</span> to process.',
+    tmD: 'If you might leave Taiwan before the payment arrives, think about how you will receive it, and discuss this with the staff when you fill in the claim forms.',
+    docT: 'Policy documents (PDF)', d1: 'Insurance package summary', d1s: 'English summary + coverage table', d2: 'Accident medical rider (English)', d2s: 'Unofficial translation, for reference', d3: 'Accident medical rider (Chinese)', d3s: 'Official policy terms' },
+  zh: { pageTitle: '需要協助 — GlobalMBA 學生手冊', pageH1: '需要協助', pageSub: '緊急時該打給誰，<br>生病時可以去哪裡看醫生。', jumpAria: '本頁內容',
+    eT: '緊急聯絡', eS: '建議先把這些電話存進手機，以備不時之需。',
+    e24: '24 小時緊急聯絡', csc: '校安中心', dt: '城中校區', ws: '外雙溪校區',
+    telL: '電話', mobL: '手機', mailL: 'Email（兩校區共用）：', n119: '在台灣任何地方：', amb: '救護車／消防', pol: '警察',
+    mT: '就醫資訊', mS: '可以在校內就醫，也可以到附近醫院。',
+    onT: '校內醫療服務', on1: '兩個校區都設有', hcc: '健康暨諮商中心', on2: '，提供基本醫療與健康相關服務。',
+    hSem: '學期間', hSemV: '週一至週五 8:30–21:30', hBrk: '寒暑假', hBrkV: '週一至週四 8:30–12:00、13:30–16:00',
+    dtRoom: '第六大樓 1 樓 6105 室', wsRoom: '愛徒樓 1 樓 C111 室', ext: '分機',
+    offT: '校外醫療服務', off1: '兩個校區附近都有許多公立及私立醫院與診所，以下是各校區附近的主要醫院。',
+    nhi: '在加入台灣全民健康保險（健保）之前就醫，醫療費用須全額自付。',
+    dtNear: '城中校區附近', wsNear: '外雙溪校區附近', onMap: '地圖',
+    h_hp: '臺北市立聯合醫院 和平婦幼院區', h_hp_a: '臺北市中正區中華路二段33號',
+    h_fe: '遠東聯合診所', h_fe_a: '臺北市中正區永綏街8-14號',
+    h_sk: '新光吳火獅紀念醫院', h_sk_a: '臺北市士林區文昌路95號',
+    h_vg: '臺北榮民總醫院', h_vg_a: '臺北市北投區石牌路二段201號',
+    h_ym: '臺北市立聯合醫院 陽明院區', h_ym_a: '臺北市士林區雨聲街105號',
+    iT: '意外保險', iS: '理賠方式，以及完整保單文件。', iCard: '團體意外保險', must: '必須投保',
+    iLead: '所有交換生都必須投保意外保險。', iLead2: '保費以月計算，未滿一個月以一個月計。GlobalMBA 同學停留約 40 天，因此會以兩個月投保。',
+    clT: '如何申請理賠',
+    s1: '先就醫', s1d: '任何醫院或診所都可以，看診費用先自行支付。',
+    s2: '向醫院申請兩份文件', s2d: '中文診斷證明書，以及看診收據。',
+    s3: '帶到辦公室辦理', s3d: '到城中校區商學院 1 樓 2126 辦公室找負責人，填寫保險理賠申請單和保險理賠委託書。',
+    yn1: '任何醫院或診所都可以，沒有指定醫院。', yn2: '診斷證明書一定要寫出你的狀況；如果只寫「正常」或「無異常」，將不予理賠。',
+    yn3: '心理諮商不在理賠範圍。', yn4: '精神科門診可以理賠。',
+    tmT: '理賠大約需要<span class="red">一個月</span>。',
+    tmD: '如果理賠款下來時你可能已經離開台灣，請先想好要怎麼領取，並在填寫理賠表單時和負責人討論。',
+    docT: '保單文件（PDF）', d1: '保險方案簡介', d1s: '英文簡易說明＋保障內容表', d2: '傷害醫療附加條款（英文）', d2s: '非官方翻譯，僅供參考', d3: '傷害醫療附加條款（中文）', d3s: '正式保單條款' }
 };
 </script>
 <script src="main.js"></script>
+<script>
+(function () {
+  /* Map buttons: Google search by the Chinese name, except two places chosen by the site owner */
+  var NAME = { hp: '臺北市立聯合醫院和平婦幼院區', fe: '遠東聯合診所', sk: '新光吳火獅紀念醫院', vg: '臺北榮民總醫院', ym: '臺北市立聯合醫院陽明院區' };
+  var PLACE = {
+    hp: 'https://www.google.com/maps/place/Taipei+City+Hospital+Heping+Branch/@25.0355300,121.5016850,17z/data=!4m2!3m1!1s0x3442a9a6913f9dad:0xad2e3a630f458947',
+    sk: 'https://www.google.com/maps/place/Shin+Kong+Wu+Ho-Su+Memorial+Hospital/@25.0949532,121.5199991,17z/data=!4m2!3m1!1s0x3442aebc18f88ad5:0x67847f2c11ac8f37'
+  };
+  var HCC = { en: 'https://web-en.scu.edu.tw/hcc', zh: 'https://web-ch.scu.edu.tw/hcc' };
+  function apply(e) {
+    var L = (e && e.detail && e.detail.lang === 'zh') ? 'zh' : 'en', hl = L === 'zh' ? 'zh-TW' : 'en';
+    document.querySelectorAll('.hp [data-hosp]').forEach(function (a) {
+      var k = a.getAttribute('data-hosp');
+      a.href = PLACE[k] ? PLACE[k] + '?hl=' + hl : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(NAME[k]) + '&hl=' + hl;
+    });
+    document.getElementById('hcc-link').href = HCC[L];
+  }
+  document.addEventListener('gmba:langchange', apply);
+})();
+</script>
 </body>
 </html>
