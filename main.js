@@ -11,7 +11,7 @@
       navDaily: 'Daily Life', navMap: 'Map', navHelp: 'Help',
       langLabel: 'Language', mainNav: 'Main',
       disc: 'This website is for reference only. Please refer to the respective official websites for the latest information.',
-      upd: 'Last updated:',
+      upd: 'Last updated:', lastUpd: 'December 8, 2026',
       comingSoon: 'Content coming soon.'
     },
     zh: {
@@ -19,7 +19,7 @@
       navDaily: '日常生活', navMap: '地圖', navHelp: 'Help',
       langLabel: '語言', mainNav: '主選單',
       disc: '本網站僅供參考，最新資訊請以各官方網站公告為準。',
-      upd: '最後更新：',
+      upd: '最後更新：', lastUpd: '2026/12/08',
       comingSoon: '內容即將推出。'
     }
   };
@@ -60,6 +60,8 @@
       if (v != null) el.setAttribute('aria-label', v);
     });
     if (t.pageTitle) document.title = t.pageTitle;
+    var lu = document.getElementById('last-updated');
+    if (lu) lu.textContent = t.lastUpd;
 
     document.querySelectorAll('.lang button').forEach(function (b) {
       var on = b.getAttribute('data-lang') === lang;
