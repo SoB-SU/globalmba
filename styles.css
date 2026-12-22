@@ -709,3 +709,50 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .hp .rg-r .rg-ex{margin-top:0}
 }
 .hp .camp .rm{margin:-6px 0 12px;font-size:15.5px;color:#46596a;line-height:1.5}
+
+/* ---------- Site search ---------- */
+.gs-open{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid #004a6d;background:#fff;color:#004a6d;cursor:pointer;transition:background .15s}
+.gs-open:hover{background:#e3f1fb}
+html.gs-lock,html.gs-lock body{overflow:hidden}
+.gs[hidden]{display:none}
+.gs{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;align-items:flex-start;padding:72px 16px 16px}
+.gs-back{position:absolute;inset:0;background:rgba(10,30,50,.45)}
+.gs-panel{position:relative;width:100%;max-width:720px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:18px;overflow:hidden}
+.gs-bar{display:flex;align-items:center;gap:8px;border:2px solid #cfe6f3;border-radius:16px;padding:4px 6px 4px 14px;transition:border-color .15s}
+.gs-bar:focus-within{border-color:#0055a0}
+.gs-ic{display:flex;color:#5b6472}
+.gs-bar input{flex:1 1 auto;min-width:0;border:0;outline:0;font:inherit;font-size:17px;padding:12px 4px;background:transparent;color:#1f2a37}
+.gs-bar input::-webkit-search-cancel-button{display:none}
+.gs-mic,.gs-x{flex:0 0 44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:#004a6d;cursor:pointer}
+.gs-mic:hover,.gs-x:hover{background:#e3f1fb}
+.gs-mic.on{background:#c8102e;color:#fff;animation:gs-pulse 1.2s ease-in-out infinite}
+@keyframes gs-pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}50%{box-shadow:0 0 0 8px rgba(200,16,46,0)}}
+@media (prefers-reduced-motion:reduce){.gs-mic.on{animation:none}}
+.gs-status{margin:10px 4px 0;min-height:1.4em;font-size:14px;font-weight:600;color:#5b6472}
+.gs-res{overflow-y:auto;margin:4px -6px 0;padding:0 6px 4px}
+.gs-try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 4px;font-size:14px;color:#5b6472}
+.gs-chip{border:1px solid #cfe6f3;background:#f2f8fc;color:#004a6d;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
+.gs-chip:hover{background:#e3f1fb}
+.gs-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gs-list a{display:block;padding:14px 16px;border:1px solid #e3eef6;border-radius:16px;text-decoration:none;color:#1f2a37;transition:background .15s,border-color .15s}
+.gs-list a:hover,.gs-list a:focus-visible{background:#f2f8fc;border-color:#9cc8e6}
+.gs-pg{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0055a0;background:#e3f1fb;padding:3px 10px;border-radius:999px}
+.gs-h{display:block;margin-top:8px;font-family:var(--fh);font-size:16.5px;font-weight:700;color:#1b3a5b}
+.gs-tx{display:block;margin-top:4px;font-size:15px;line-height:1.55;color:#46596a}
+mark.gs-hl{background:#ffe36e;color:inherit;border-radius:3px;padding:0 1px}
+.gs-more{display:inline-block;margin:14px 4px 4px;font-size:14.5px;font-weight:700;color:#0055a0;text-decoration:none}
+.gs-more:hover{text-decoration:underline}
+.gs-none{padding:8px 4px 8px}
+.gs-none p{margin:0;font-size:16px;color:#1f2a37}
+.gs-scu{display:inline-flex;align-items:center;gap:6px;margin-top:6px;min-height:48px;padding:0 22px;border-radius:999px;background:#004a6d;color:#fff;font-weight:700;text-decoration:none}
+.gs-scu:hover{background:#00374f}
+.gs-none .gs-note{margin-top:10px;font-size:13.5px;color:#6b7684}
+.gs-flash{animation:gs-flash 2.6s ease-out}
+@keyframes gs-flash{0%,40%{background:#ffe36e;box-shadow:0 0 0 6px #ffe36e}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+@media (max-width:860px){
+  .gs-open{width:38px;height:38px;margin-left:auto}
+  .gs-open+.lang{margin-left:0}
+  .gs{padding:10px 8px}
+  .gs-panel{max-height:calc(100vh - 20px);border-radius:20px;padding:12px}
+  .gs-bar input{font-size:16px}
+}
