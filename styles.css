@@ -739,7 +739,7 @@ html.gs-lock,html.gs-lock body{overflow:hidden}
 .gs-pg{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0055a0;background:#e3f1fb;padding:3px 10px;border-radius:999px}
 .gs-h{display:block;margin-top:8px;font-family:var(--fh);font-size:16.5px;font-weight:700;color:#1b3a5b}
 .gs-tx{display:block;margin-top:4px;font-size:15px;line-height:1.55;color:#46596a}
-mark.gs-hl{background:#ffe36e;color:inherit;border-radius:3px;padding:0 1px}
+mark.gs-hl{background:#ffd1e3;color:inherit;border-radius:3px;padding:0 1px}
 .gs-more{display:inline-block;margin:14px 4px 4px;font-size:14.5px;font-weight:700;color:#0055a0;text-decoration:none}
 .gs-more:hover{text-decoration:underline}
 .gs-none{padding:8px 4px 8px}
@@ -748,11 +748,19 @@ mark.gs-hl{background:#ffe36e;color:inherit;border-radius:3px;padding:0 1px}
 .gs-scu:hover{background:#00374f}
 .gs-none .gs-note{margin-top:10px;font-size:13.5px;color:#6b7684}
 .gs-flash{animation:gs-flash 2.6s ease-out}
-@keyframes gs-flash{0%,40%{background:#ffe36e;box-shadow:0 0 0 6px #ffe36e}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+@keyframes gs-flash{0%,40%{background:#ffd1e3;box-shadow:0 0 0 6px #ffd1e3}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 @media (max-width:860px){
   .gs-open{width:38px;height:38px;margin-left:auto}
   .gs-open+.lang{margin-left:0}
   .gs{padding:10px 8px}
   .gs-panel{max-height:calc(100vh - 20px);border-radius:20px;padding:12px}
   .gs-bar input{font-size:16px}
+}
+
+/* ---------- Header: medium screens put the menu on its own row ---------- */
+@media (min-width:861px) and (max-width:1180px){
+  .top-in{flex-wrap:wrap;gap:4px 14px;padding-top:10px;padding-bottom:6px}
+  .nav{order:3;width:100%;margin:0;padding:0 0 4px;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .gs-open{margin-left:auto}
 }
