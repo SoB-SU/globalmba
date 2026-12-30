@@ -790,3 +790,4 @@ mark.gs-hl{background:#ffd1e3;color:inherit;border-radius:3px;padding:0 1px}
 .mp .sec-ic.bm{background:#004a6d;color:#fff}
 @media (max-width:860px){.mp .sec-ic{flex-basis:44px;height:44px}.mp .sec-ic svg{width:22px;height:22px}}
 .mp .addr h2 [data-i18n="school"]{color:#2f7fc8}
+.mp .sec-ic.im + span{color:#2368ad}
