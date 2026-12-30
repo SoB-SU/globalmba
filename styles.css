@@ -422,7 +422,7 @@ html:not([lang="en"]) .en-only{display:none !important}
 .mp .mapfb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;color:#46596a;font-size:15px}
 .mp .mapfb b{font-size:17px;color:#1b3a5b}
 .mp .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.mp .back{position:absolute;left:10px;top:66px;z-index:2;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:#0055A0;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px -8px rgba(0,0,0,.45)}
+.mp .back{position:absolute;left:10px;bottom:30px;z-index:2;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:#0055A0;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px -8px rgba(0,0,0,.45)}
 .mp .back[hidden]{display:none}
 .mp .mz{position:absolute;right:14px;top:14px;z-index:3;display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 8px 20px -8px rgba(0,0,0,.35);overflow:hidden}
 .mp .mz button{width:44px;height:44px;border:0;background:#fff;color:#004a6d;font-size:24px;font-weight:700;line-height:1;cursor:pointer}
@@ -786,6 +786,6 @@ mark.gs-hl{background:#ffd1e3;color:inherit;border-radius:3px;padding:0 1px}
 /* Map: round icons before the Interactive Map and Campus Building Maps headings */
 .mp .sec-t.has-ic{display:flex;align-items:center;gap:14px}
 .mp .sec-ic{flex:0 0 52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.mp .sec-ic.im{background:#fff;color:#0055a0;box-shadow:inset 0 0 0 1px #bfe0f5}
+.mp .sec-ic.im{background:#fff;color:#0055a0;box-shadow:inset 0 0 0 1px #0055a0}
 .mp .sec-ic.bm{background:#004a6d;color:#fff}
 @media (max-width:860px){.mp .sec-ic{flex-basis:44px;height:44px}.mp .sec-ic svg{width:22px;height:22px}}
