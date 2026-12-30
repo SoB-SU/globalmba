@@ -112,7 +112,7 @@
       mic: 'Search by voice', micStop: 'Stop listening', listening: 'Listening… speak now.',
       noMic: 'Voice search is not supported in this browser. Please try Chrome, Edge or Safari.',
       micDenied: 'Please allow microphone access to use voice search.',
-      micErr: 'Sorry, we could not hear you. Please try again.',
+      micErr: 'Sorry, we could not hear you. Please try again.', ret: 'Back to search results',
       loading: 'Loading…', tryT: 'Try:', tries: ['ambulance', 'EasyCard', 'office hours', 'typhoon', 'SIM card'],
       found: function (n) { return n + (n === 1 ? ' result' : ' results') + ' on this website'; },
       none: 'We could not find this on the GlobalMBA website.',
@@ -126,7 +126,7 @@
       mic: '語音搜尋', micStop: '停止收音', listening: '正在聆聽，請說話…',
       noMic: '這個瀏覽器不支援語音搜尋，請改用 Chrome、Edge 或 Safari。',
       micDenied: '請允許使用麥克風，才能使用語音搜尋。',
-      micErr: '抱歉，沒有聽清楚，請再試一次。',
+      micErr: '抱歉，沒有聽清楚，請再試一次。', ret: '返回搜尋結果',
       loading: '載入中…', tryT: '試試看：', tries: ['救護車', '悠遊卡', '辦公時間', '颱風', 'SIM 卡'],
       found: function (n) { return '在本網站找到 ' + n + ' 筆結果'; },
       none: '在 GlobalMBA 網站上找不到相關內容。',
@@ -508,7 +508,7 @@
       if (e.target.closest('[data-gs-close]')) { close(); return; }
       var c = e.target.closest('.gs-chip');
       if (c) { $('gs-q').value = c.textContent; loadIndex().then(render); $('gs-q').focus(); }
-      if (e.target.closest('.gs-list a')) close();
+      if (e.target.closest('.gs-list a')) { try { sessionStorage.setItem('gs-last', $('gs-q').value); } catch (er) {} close(); }
     });
     m.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); close(); return; }
@@ -519,6 +519,20 @@
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
     labels();
+  }
+
+  /* --- after jumping to a result: a button that reopens the search with the same words --- */
+  var RET = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+  function showReturn() {
+    var q = null; try { q = sessionStorage.getItem('gs-last'); sessionStorage.removeItem('gs-last'); } catch (e) {}
+    if (q === null) return;
+    var b = $('gs-ret');
+    if (!b) {
+      b = document.createElement('button'); b.type = 'button'; b.className = 'gs-ret'; b.id = 'gs-ret';
+      document.body.appendChild(b);
+      b.addEventListener('click', function () { b.remove(); open(); $('gs-q').value = b.dataset.q; loadIndex().then(render); });
+    }
+    b.dataset.q = q; b.innerHTML = RET + '<span>' + U().ret + '</span>';
   }
 
   /* --- arriving from a search result: scroll to the matching text --- */
@@ -542,6 +556,10 @@
 
   document.addEventListener('gmba:langchange', function () {
     if (!document.querySelector('.gs-open')) mount(); else labels();
+    var rb = $('gs-ret'); if (rb) rb.querySelector('span').textContent = U().ret;
     if (!findTarget.done) { findTarget.done = true; setTimeout(findTarget, 60); }
+    if (!showReturn.done) { showReturn.done = true; showReturn(); }
   });
+  // a result on the page already open only changes the hash
+  window.addEventListener('hashchange', function () { if (location.hash.indexOf('#find=') === 0) { findTarget(); showReturn(); } });
 })();

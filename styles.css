@@ -775,3 +775,8 @@ mark.gs-hl{background:#ffd1e3;color:inherit;border-radius:3px;padding:0 1px}
 .hp .emg .camp{border-color:#f8d3b8}
 .hp .emg .call .cl{color:#b34700}
 .hjump .j1{background:#fde8d7;color:#b34700}
+
+/* search: button to go back to the results after jumping to one */
+.gs-ret{position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#004a6d;color:#fff;font:inherit;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(0,40,70,.28);cursor:pointer}
+.gs-ret:hover{background:#00384f}
+@media print{.gs-ret{display:none}}
