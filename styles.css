@@ -786,6 +786,6 @@ mark.gs-hl{background:#ffd1e3;color:inherit;border-radius:3px;padding:0 1px}
 /* Map: round icons before the Interactive Map and Campus Building Maps headings */
 .mp .sec-t.has-ic{display:flex;align-items:center;gap:14px}
 .mp .sec-ic{flex:0 0 52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.mp .sec-ic.im{background:#fff;color:#0055a0}
+.mp .sec-ic.im{background:#fff;color:#0055a0;box-shadow:inset 0 0 0 2px #bfe0f5}
 .mp .sec-ic.bm{background:#004a6d;color:#fff}
 @media (max-width:860px){.mp .sec-ic{flex-basis:44px;height:44px}.mp .sec-ic svg{width:22px;height:22px}}
