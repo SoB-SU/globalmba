@@ -112,7 +112,7 @@
       mic: 'Search by voice', micStop: 'Stop listening', listening: 'Listening… speak now.',
       noMic: 'Voice search is not supported in this browser. Please try Chrome, Edge or Safari.',
       micDenied: 'Please allow microphone access to use voice search.',
-      micErr: 'Sorry, we could not hear you. Please try again.', ret: 'Back to search results',
+      micErr: 'Sorry, we could not hear you. Please try again.', ret: 'Back',
       loading: 'Loading…', tryT: 'Try:', tries: ['ambulance', 'EasyCard', 'office hours', 'typhoon', 'SIM card'],
       found: function (n) { return n + (n === 1 ? ' result' : ' results') + ' on this website'; },
       none: 'We could not find this on the GlobalMBA website.',
@@ -126,7 +126,7 @@
       mic: '語音搜尋', micStop: '停止收音', listening: '正在聆聽，請說話…',
       noMic: '這個瀏覽器不支援語音搜尋，請改用 Chrome、Edge 或 Safari。',
       micDenied: '請允許使用麥克風，才能使用語音搜尋。',
-      micErr: '抱歉，沒有聽清楚，請再試一次。', ret: '返回搜尋結果',
+      micErr: '抱歉，沒有聽清楚，請再試一次。', ret: '返回',
       loading: '載入中…', tryT: '試試看：', tries: ['救護車', '悠遊卡', '辦公時間', '颱風', 'SIM 卡'],
       found: function (n) { return '在本網站找到 ' + n + ' 筆結果'; },
       none: '在 GlobalMBA 網站上找不到相關內容。',
@@ -389,6 +389,7 @@
   function render() {
     var q = $('gs-q').value, u = U(), box = $('gs-res'), t = (window.GMBA && window.GMBA.t) || {};
     last = q;
+    $('gs-again').hidden = !norm(q); $('gs-again').querySelector('span').textContent = u.ret;
     if (!norm(q)) {
       box.innerHTML = '<p class="gs-try"><span>' + u.tryT + '</span>' + u.tries.map(function (x) { return '<button type="button" class="gs-chip">' + esc(x) + '</button>'; }).join('') + '</p>';
       if ($('gs-status').textContent === u.loading) $('gs-status').textContent = '';
@@ -477,6 +478,7 @@
 
   var ICON = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
   var MIC = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  var BACK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   var X = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   function mount() {
@@ -496,7 +498,7 @@
       '<input id="gs-q" type="search" autocomplete="off" enterkeyhint="search">' +
       '<button type="button" class="gs-mic" id="gs-mic" aria-pressed="false">' + MIC + '</button>' +
       '<button type="button" class="gs-x" id="gs-x" data-gs-close>' + X + '</button></div>' +
-      '<p class="gs-status" id="gs-status" aria-live="polite"></p>' +
+      '<div class="gs-row"><button type="button" class="gs-again" id="gs-again" hidden>' + BACK + '<span></span></button><p class="gs-status" id="gs-status" aria-live="polite"></p></div>' +
       '<div class="gs-res" id="gs-res"></div></div>';
     document.body.appendChild(m);
 
@@ -504,11 +506,13 @@
     $('gs-q').addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { loadIndex().then(render); }, 180); });
     $('gs-q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var a = document.querySelector('.gs-list a'); if (a) a.focus(); } });
     $('gs-mic').addEventListener('click', voice);
+    // back: clear the words and start over
+    $('gs-again').addEventListener('click', function () { stopVoice(); $('gs-q').value = ''; $('gs-status').textContent = ''; render(); $('gs-q').focus(); });
     m.addEventListener('click', function (e) {
       if (e.target.closest('[data-gs-close]')) { close(); return; }
       var c = e.target.closest('.gs-chip');
       if (c) { $('gs-q').value = c.textContent; loadIndex().then(render); $('gs-q').focus(); }
-      if (e.target.closest('.gs-list a')) { try { sessionStorage.setItem('gs-last', $('gs-q').value); } catch (er) {} close(); }
+      if (e.target.closest('.gs-list a')) close();
     });
     m.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); close(); return; }
@@ -519,20 +523,6 @@
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
     labels();
-  }
-
-  /* --- after jumping to a result: a button that reopens the search with the same words --- */
-  var RET = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-  function showReturn() {
-    var q = null; try { q = sessionStorage.getItem('gs-last'); sessionStorage.removeItem('gs-last'); } catch (e) {}
-    if (q === null) return;
-    var b = $('gs-ret');
-    if (!b) {
-      b = document.createElement('button'); b.type = 'button'; b.className = 'gs-ret'; b.id = 'gs-ret';
-      document.body.appendChild(b);
-      b.addEventListener('click', function () { b.remove(); open(); $('gs-q').value = b.dataset.q; loadIndex().then(render); });
-    }
-    b.dataset.q = q; b.innerHTML = RET + '<span>' + U().ret + '</span>';
   }
 
   /* --- arriving from a search result: scroll to the matching text --- */
@@ -556,10 +546,8 @@
 
   document.addEventListener('gmba:langchange', function () {
     if (!document.querySelector('.gs-open')) mount(); else labels();
-    var rb = $('gs-ret'); if (rb) rb.querySelector('span').textContent = U().ret;
     if (!findTarget.done) { findTarget.done = true; setTimeout(findTarget, 60); }
-    if (!showReturn.done) { showReturn.done = true; showReturn(); }
   });
   // a result on the page already open only changes the hash
-  window.addEventListener('hashchange', function () { if (location.hash.indexOf('#find=') === 0) { findTarget(); showReturn(); } });
+  window.addEventListener('hashchange', function () { if (location.hash.indexOf('#find=') === 0) findTarget(); });
 })();
