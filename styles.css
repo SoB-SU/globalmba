@@ -765,13 +765,13 @@ mark.gs-hl{background:#ffd1e3;color:inherit;border-radius:3px;padding:0 1px}
   .gs-open{margin-left:auto}
 }
 
-/* Emergency Contacts: deep amber (a shade darker than the YouBike card) instead of red */
-.hp .emg{border-top-color:#d98200;background:linear-gradient(180deg,#fff6e6 0,#fff 140px)}
-.hp .emg .mi,.hp .emg .call .ci{background:#d98200}
-.hp .emg .n119 a{border-color:#d98200;color:#9a5f00}
-.hp .emg .call{background:#fff4e0}
-.hp .emg .call:hover{background:#fdecc8}
-.hp .emg .n119 a:hover{background:#fff4e0}
-.hp .emg .camp{border-color:#f5ddb0}
-.hp .emg .call .cl{color:#9a5f00}
-.hjump .j1{background:#fdf1dc;color:#9a5f00}
+/* Emergency Contacts: orange instead of red */
+.hp .emg{border-top-color:#e8650a;background:linear-gradient(180deg,#fff2e8 0,#fff 140px)}
+.hp .emg .mi,.hp .emg .call .ci{background:#e8650a}
+.hp .emg .n119 a{border-color:#e8650a;color:#b34700}
+.hp .emg .call{background:#fff1e6}
+.hp .emg .call:hover{background:#fde0cc}
+.hp .emg .n119 a:hover{background:#fff1e6}
+.hp .emg .camp{border-color:#f8d3b8}
+.hp .emg .call .cl{color:#b34700}
+.hjump .j1{background:#fde8d7;color:#b34700}
