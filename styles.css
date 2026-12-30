@@ -779,6 +779,6 @@ mark.gs-hl{background:#ffd1e3;color:inherit;border-radius:3px;padding:0 1px}
 /* search: Back button beside the result count, to clear the words and type again */
 .gs-row{display:flex;align-items:center;gap:12px;margin:10px 4px 0}
 .gs-row .gs-status{margin:0}
-.gs-again{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px 0 10px;border:1px solid #cfe6f3;border-radius:999px;background:#f2f8fc;color:#004a6d;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.gs-again:hover{background:#e3f1fb;border-color:#0055a0}
+.gs-again{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px 0 10px;border:0;border-radius:999px;background:#004a6d;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.gs-again:hover{background:#00384f}
 .gs-again[hidden]{display:none}
