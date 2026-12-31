@@ -409,7 +409,7 @@ html:not([lang="en"]) .en-only{display:none !important}
 .mp-head h1{margin-top:0}
 .mp-hero{flex:0 0 auto;display:block;width:min(68%,860px);height:auto;margin:-24px -32px -8px 0}
 .mp .addr{margin-top:28px;display:flex;gap:18px;align-items:flex-start;color:#1b3a5b}
-.mp .addr-ic{flex:0 0 56px;height:56px;border-radius:50%;background:#ddf2fe;color:#004a6d;display:flex;align-items:center;justify-content:center}
+.mp .addr-ic{flex:0 0 56px;height:56px;border-radius:50%;background:#2f7fc8;color:#fff;display:flex;align-items:center;justify-content:center}
 .mp .addr h2{margin:4px 0 0;font-size:30px;line-height:1.2;font-weight:800;color:#1b3a5b}
 .mp .room{margin:8px 0 0;font-size:17px;font-weight:600;line-height:1.45;color:#46596a}
 .mp .sec-t{margin:56px 0 6px;font-size:32px;line-height:1.2;color:#004a6d;font-weight:800;letter-spacing:-.01em}
@@ -786,6 +786,6 @@ mark.gs-hl{background:#ffd1e3;color:inherit;border-radius:3px;padding:0 1px}
 /* Map: round icons before the Interactive Map and Campus Building Maps headings */
 .mp .sec-t.has-ic{display:flex;align-items:center;gap:14px}
 .mp .sec-ic{flex:0 0 52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.mp .sec-ic.im{background:#2f7fc8;color:#fff}
+.mp .sec-ic.im{background:#ddf2fe;color:#004a6d}
 .mp .sec-ic.bm{background:#004a6d;color:#fff}
 @media (max-width:860px){.mp .sec-ic{flex-basis:44px;height:44px}.mp .sec-ic svg{width:22px;height:22px}}
